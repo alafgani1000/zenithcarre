@@ -105,7 +105,7 @@ function ServicesPage() {
   );
 }
 
-export function PageHero({ eyebrow, title, subtitle }: { eyebrow: string; title: string; subtitle?: string }) {
+function PageHeroLocal({ eyebrow, title, subtitle }: { eyebrow: string; title: string; subtitle?: string }) {
   return (
     <section className="relative overflow-hidden">
       <div className="mesh-hero absolute inset-0 -z-10 opacity-70" />

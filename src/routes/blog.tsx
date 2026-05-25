@@ -4,7 +4,7 @@ import { Search, ArrowRight } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { posts } from "@/lib/clinic-data";
-import { PageHero } from "./services";
+import { PageHero } from "@/components/layout/PageHero";
 
 export const Route = createFileRoute("/blog")({
   component: BlogPage,

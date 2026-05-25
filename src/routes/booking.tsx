@@ -9,7 +9,7 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Badge } from "@/components/ui/badge";
 import { toast } from "sonner";
 import { doctors, services } from "@/lib/clinic-data";
-import { PageHero } from "./services";
+import { PageHero } from "@/components/layout/PageHero";
 
 export const Route = createFileRoute("/booking")({
   component: BookingPage,

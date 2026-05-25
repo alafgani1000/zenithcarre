@@ -6,7 +6,7 @@ import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@/components/ui/accordion";
 import { toast } from "sonner";
-import { PageHero } from "./services";
+import { PageHero } from "@/components/layout/PageHero";
 
 export const Route = createFileRoute("/contact")({
   component: ContactPage,
