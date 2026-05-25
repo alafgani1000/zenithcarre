@@ -71,7 +71,7 @@ function DoctorDetail() {
                     <GraduationCap className="w-6 h-6 text-primary" />
                     <h3 className="font-display text-lg mt-3">Education</h3>
                     <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
-                      {d.education.map((e, i) => <li key={i}>· {e}</li>)}
+                      {d.education.map((e: string, i: number) => <li key={i}>· {e}</li>)}
                     </ul>
                   </div>
                   <div className="rounded-3xl border bg-card p-6">
