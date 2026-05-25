@@ -4,6 +4,7 @@ import { Phone, Clock, ArrowRight } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { services } from "@/lib/clinic-data";
+import { PageHero } from "@/components/layout/PageHero";
 
 export const Route = createFileRoute("/services")({
   component: ServicesPage,
