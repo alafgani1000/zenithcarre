@@ -1,13 +1,26 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { Phone, Clock, ArrowRight } from "lucide-react";
+import { Phone, Clock, ArrowRight, ChevronRight } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { services } from "@/lib/clinic-data";
 import { PageHero } from "@/components/layout/PageHero";
+import { PageSkeleton } from "@/components/layout/PageSkeleton";
+import { AnimateOnScroll } from "@/hooks/use-animate-on-scroll";
 
-export const Route = createFileRoute("/services")({
+export const Route = createFileRoute("/services/")({
   component: ServicesPage,
+  pendingComponent: () => <PageSkeleton type="grid" />,
+  head: () => ({
+    meta: [
+      { title: "Specialist Medical Services — ZenithCare Prime Clinic" },
+      {
+        name: "description",
+        content:
+          "Explore our specialties: cardiology, pediatrics, dental, orthopedics, neurology, mental health, and general check-ups.",
+      },
+    ],
+  }),
 });
 
 const categories = ["All", "General", "Specialist", "Dental"] as const;
@@ -24,8 +37,9 @@ function ServicesPage() {
         subtitle="From routine check-ups to specialist consultations — explore our full menu of care."
       />
 
-      <section className="py-16">
-        <div className="mx-auto max-w-7xl px-6 grid lg:grid-cols-12 gap-10">
+      <AnimateOnScroll>
+        <section className="py-16">
+          <div className="mx-auto max-w-7xl px-6 grid lg:grid-cols-12 gap-10">
           <div className="lg:col-span-9">
             <div className="flex flex-wrap gap-2 mb-8">
               {categories.map((c) => (
@@ -54,8 +68,13 @@ function ServicesPage() {
                         {s.category}
                       </Badge>
                     </div>
-                    <h3 className="mt-5 font-display text-2xl">{s.name}</h3>
-                    <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{s.description}</p>
+                    <Link to="/services/$slug" params={{ slug: s.slug }} className="group block">
+                      <h3 className="mt-5 font-display text-2xl group-hover:text-primary transition-colors flex items-center gap-1">
+                        {s.name}
+                        <ChevronRight className="w-5 h-5 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 text-primary" />
+                      </h3>
+                    </Link>
+                    <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{s.short}</p>
                     <dl className="mt-5 grid grid-cols-2 gap-3 text-sm">
                       <div>
                         <dt className="text-xs uppercase tracking-wider text-muted-foreground">Duration</dt>
@@ -69,11 +88,18 @@ function ServicesPage() {
                     <p className="mt-4 text-xs text-muted-foreground">
                       With: {s.doctors.join(" · ")}
                     </p>
-                    <Button asChild className="rounded-full w-full mt-5">
-                      <Link to="/booking">
-                        Book this service <ArrowRight className="w-4 h-4" />
-                      </Link>
-                    </Button>
+                    <div className="mt-5 flex gap-2">
+                      <Button asChild variant="outline" size="sm" className="rounded-full flex-1">
+                        <Link to="/services/$slug" params={{ slug: s.slug }}>
+                          View details
+                        </Link>
+                      </Button>
+                      <Button asChild size="sm" className="rounded-full flex-1">
+                        <Link to="/booking" search={{ service: s.slug }}>
+                          Book now <ArrowRight className="w-4 h-4" />
+                        </Link>
+                      </Button>
+                    </div>
                   </article>
                 );
               })}
@@ -102,7 +128,7 @@ function ServicesPage() {
           </aside>
         </div>
       </section>
+      </AnimateOnScroll>
     </>
   );
 }
-

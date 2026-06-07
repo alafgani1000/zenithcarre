@@ -6,8 +6,17 @@ import { Badge } from "@/components/ui/badge";
 import { posts } from "@/lib/clinic-data";
 import { PageHero } from "@/components/layout/PageHero";
 
-export const Route = createFileRoute("/blog")({
+import { PageSkeleton } from "@/components/layout/PageSkeleton";
+
+export const Route = createFileRoute("/blog/")({
   component: BlogPage,
+  pendingComponent: () => <PageSkeleton type="grid" />,
+  head: () => ({
+    meta: [
+      { title: "Health Tips & Blog — ZenithCare Prime Clinic" },
+      { name: "description", content: "Practical, evidence-based articles from our specialists to help you live well." },
+    ],
+  }),
 });
 
 function BlogPage() {
@@ -26,7 +35,8 @@ function BlogPage() {
               {filtered.map((p) => (
                 <Link
                   key={p.slug}
-                  to="/blog"
+                  to="/blog/$slug"
+                  params={{ slug: p.slug }}
                   className="group rounded-3xl bg-card border overflow-hidden soft-shadow hover:-translate-y-1 transition-all duration-300"
                 >
                   <div className="aspect-[16/10] overflow-hidden">

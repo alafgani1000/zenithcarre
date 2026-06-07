@@ -8,8 +8,17 @@ import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@/
 import { toast } from "sonner";
 import { PageHero } from "@/components/layout/PageHero";
 
+import { PageSkeleton } from "@/components/layout/PageSkeleton";
+
 export const Route = createFileRoute("/contact")({
   component: ContactPage,
+  pendingComponent: PageSkeleton,
+  head: () => ({
+    meta: [
+      { title: "Contact & Location — ZenithCare Prime Clinic" },
+      { name: "description", content: "Get in touch with ZenithCare Prime Clinic in Jakarta. Phone lines, WhatsApp, email, map directions, and parking info." },
+    ],
+  }),
 });
 
 const faqs = [
@@ -62,7 +71,7 @@ function ContactPage() {
             <div className="grid sm:grid-cols-2 gap-5">
               <InfoCard icon={MapPin} title="Visit us" value="42 Wellness Ave, South Jakarta 12190" />
               <InfoCard icon={Phone} title="Call us" value="+62 21 5000 8800" />
-              <InfoCard icon={Mail} title="Email" value="care@medicareprime.com" />
+              <InfoCard icon={Mail} title="Email" value="care@zenithcareprime.com" />
               <InfoCard icon={MessageCircle} title="WhatsApp" value="+62 812 9000 8800" />
             </div>
             <div className="rounded-3xl border bg-card p-6 soft-shadow">

@@ -9,6 +9,7 @@ import {
   Sparkles,
   type LucideIcon,
 } from "lucide-react";
+import { images } from "./images";
 
 export type Service = {
   slug: string;
@@ -158,7 +159,7 @@ export const doctors: Doctor[] = [
       "Interventional Cardiology — Cleveland Clinic",
     ],
     experience: "15+ years",
-    photo: "https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=800&q=80",
+    photo: images.doctors["amelia-hartono"],
     category: "Specialist",
   },
   {
@@ -177,7 +178,7 @@ export const doctors: Doctor[] = [
       "PhD Neuroscience — Kyoto University",
     ],
     experience: "12 years",
-    photo: "https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=800&q=80",
+    photo: images.doctors["surya-wibawa"],
     category: "Specialist",
   },
   {
@@ -194,7 +195,7 @@ export const doctors: Doctor[] = [
     bio: "Dr. Salsa is known for delivering picture-perfect smiles with virtually painless procedures. Her practice emphasises minimally invasive cosmetic work.",
     education: ["DDS — University of Melbourne", "Invisalign Certified Provider"],
     experience: "10 years",
-    photo: "https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=800&q=80",
+    photo: images.doctors["salsa-pradipta"],
     category: "Dental",
   },
   {
@@ -210,7 +211,7 @@ export const doctors: Doctor[] = [
     bio: "Dr. Putri is a trusted family physician focused on preventive care, chronic disease management and lifestyle medicine.",
     education: ["MD — Universitas Indonesia, 2013"],
     experience: "11 years",
-    photo: "https://images.unsplash.com/photo-1594824476967-48c8b964273f?w=800&q=80",
+    photo: images.doctors["putri-anjani"],
     category: "General",
   },
   {
@@ -226,7 +227,7 @@ export const doctors: Doctor[] = [
     bio: "Beloved by parents across Jakarta, Dr. Nadira pairs gentle bedside manner with evidence-based pediatric care.",
     education: ["MD — Padjadjaran University", "Pediatric Residency — RSCM"],
     experience: "9 years",
-    photo: "https://images.unsplash.com/photo-1551601651-2a8555f1a136?w=800&q=80",
+    photo: images.doctors["nadira-larasati"],
     category: "Specialist",
   },
   {
@@ -243,12 +244,24 @@ export const doctors: Doctor[] = [
     bio: "Dr. Marco serves recreational athletes and weekend warriors with a return-to-play philosophy grounded in modern rehab science.",
     education: ["MD — University of New South Wales", "FRCS — Royal College of Surgeons"],
     experience: "13 years",
-    photo: "https://images.unsplash.com/photo-1537368910025-700350fe46c7?w=800&q=80",
+    photo: images.doctors["marco-tanu"],
     category: "Specialist",
   },
 ];
 
-export const posts = [
+export type Post = {
+  slug: string;
+  title: string;
+  excerpt: string;
+  category: string;
+  date: string;
+  readTime: string;
+  image: string;
+  author: string;
+  content: string;
+};
+
+export const posts: Post[] = [
   {
     slug: "heart-health-30s",
     title: "Heart health checks you should not skip in your 30s",
@@ -256,7 +269,9 @@ export const posts = [
     category: "Cardiology",
     date: "May 18, 2026",
     readTime: "6 min",
-    image: "https://images.unsplash.com/photo-1505751172876-fa1923c5c528?w=1200&q=80",
+    image: images.blog["heart-health-30s"],
+    author: "Dr. Amelia Hartono",
+    content: `Your 30s might feel early for cardiac check-ups, but silent risk factors—elevated cholesterol, borderline blood pressure, early insulin resistance—often take root in this decade.\n\n## Why your 30s matter\n\nHeart disease remains the #1 cause of death globally. By the time symptoms appear, arterial damage may already be significant. The good news: early detection through routine screening changes outcomes dramatically.\n\n## The five checks\n\n### 1. Lipid Panel\nA simple blood test measures your total cholesterol, LDL ("bad"), HDL ("good"), and triglycerides. Ideally done fasting, every 4–6 years starting at age 20—but annually if you have risk factors.\n\n### 2. Blood Pressure Measurement\nHypertension is often called the "silent killer." A reading above 130/80 mmHg warrants lifestyle changes and follow-up. Get measured at every clinic visit.\n\n### 3. Fasting Blood Glucose\nPre-diabetes affects millions without their knowledge. A fasting glucose above 100 mg/dL or HbA1c above 5.7% signals the need for intervention.\n\n### 4. Body Composition Assessment\nBMI alone can be misleading. Waist circumference and body fat percentage give a more accurate picture of cardiovascular risk.\n\n### 5. Resting ECG\nA baseline electrocardiogram in your 30s provides a reference for future comparison. Quick, painless, and invaluable.\n\n## Take action\n\nBook your annual health screening at ZenithCare Prime. Our cardiology team will guide you through a personalised prevention plan based on your results.`,
   },
   {
     slug: "kids-immunity",
@@ -265,7 +280,9 @@ export const posts = [
     category: "Pediatrics",
     date: "May 12, 2026",
     readTime: "5 min",
-    image: "https://images.unsplash.com/photo-1607619056574-7b8d3ee536b2?w=1200&q=80",
+    image: images.blog["kids-immunity"],
+    author: "Dr. Nadira Larasati",
+    content: `Every parent worries about their child catching yet another cold. While supplements line pharmacy shelves with bold immunity claims, the evidence points to simpler, more sustainable strategies.\n\n## Sleep is the foundation\n\nChildren aged 3–5 need 10–13 hours of sleep; ages 6–12 need 9–12 hours. Sleep deprivation directly suppresses immune function. Establish a consistent bedtime routine — this is the single most impactful change you can make.\n\n## Nutrition over supplements\n\nA varied diet rich in fruits, vegetables, whole grains, and lean protein provides everything a healthy child's immune system needs. Key nutrients include:\n\n- **Vitamin C**: Citrus, strawberries, bell peppers\n- **Zinc**: Lean meats, legumes, seeds\n- **Vitamin D**: Sunlight exposure, fortified foods, oily fish\n- **Probiotics**: Yogurt, kefir, tempeh\n\n## Outdoor play matters\n\nRegular physical activity — ideally 60 minutes daily — boosts immune cell circulation. Outdoor play adds the benefit of sunlight for vitamin D synthesis and exposure to diverse microorganisms that train the immune system.\n\n## Vaccinations\n\nStaying up to date with the recommended vaccination schedule remains the single most effective immune intervention available. Talk to your pediatrician if you have questions about timing or catch-up schedules.\n\n## When to see a doctor\n\nFrequent infections (more than 8 ear infections per year, recurrent pneumonia, or infections requiring IV antibiotics) may warrant an immune evaluation.`,
   },
   {
     slug: "mindful-mornings",
@@ -274,7 +291,9 @@ export const posts = [
     category: "Mental Health",
     date: "May 04, 2026",
     readTime: "4 min",
-    image: "https://images.unsplash.com/photo-1545205597-3d9d02c29597?w=1200&q=80",
+    image: images.blog["mindful-mornings"],
+    author: "Dr. Larissa Damayanti",
+    content: `The way you start your morning sets the neurochemical tone for the entire day. Research shows that even 10 minutes of intentional morning practice reduces cortisol levels, improves focus, and enhances emotional regulation.\n\n## The 10-minute framework\n\n### Minutes 1–3: Body scan breathing\n\nSit comfortably. Close your eyes. Take three slow breaths, then scan from the crown of your head to your toes, noticing sensations without judgment. This activates the parasympathetic nervous system.\n\n### Minutes 4–6: Gratitude journaling\n\nWrite three specific things you're grateful for. Be concrete: "The warm sunlight through my window" rather than "my family." Specificity activates stronger positive neural pathways.\n\n### Minutes 7–9: Intention setting\n\nChoose one word or phrase for the day. Not a to-do list item, but a quality you want to embody: "patience," "curiosity," "presence." Research shows that intention priming affects behaviour throughout the day.\n\n### Minute 10: Mindful sipping\n\nPrepare your morning drink — coffee, tea, warm water — and drink the first few sips with full attention. Notice temperature, flavour, sensation. This bridges your practice into everyday activity.\n\n## Why it works\n\nThis sequence targets three systems: the body (breathing), the mind (journaling), and behaviour (intention). Together, they create a buffer against the stress response that typically activates the moment we reach for our phones.\n\n## Getting started\n\nStart with just the breathing portion if 10 minutes feels like too much. Consistency matters more than duration.`,
   },
   {
     slug: "smile-confidence",
@@ -283,7 +302,9 @@ export const posts = [
     category: "Dental",
     date: "Apr 27, 2026",
     readTime: "7 min",
-    image: "https://images.unsplash.com/photo-1606811971618-4486d14f3f99?w=1200&q=80",
+    image: images.blog["smile-confidence"],
+    author: "Dr. Salsa Pradipta",
+    content: `Cosmetic dentistry has advanced dramatically, but not every smile needs to look like a Hollywood veneer set. The best outcomes balance aesthetics with natural harmony.\n\n## Understanding your smile\n\nYour smile involves more than teeth. Lip line, gum display, facial symmetry, and tooth proportions all contribute to how your smile is perceived. A good cosmetic dentist evaluates all of these.\n\n## Popular procedures\n\n### Teeth whitening\nProfessional whitening can brighten teeth by 2–8 shades in a single session. It's safe, effective, and the most requested cosmetic dental procedure worldwide.\n\n### Porcelain veneers\nThin shells bonded to the front of teeth can correct colour, shape, and minor alignment issues. Modern veneers are ultra-thin (0.3mm) and require minimal tooth preparation.\n\n### Clear aligners\nInvisalign-style aligners can correct mild to moderate crowding and spacing in 6–18 months without traditional braces.\n\n### Gum contouring\nExcessive gum display ("gummy smile") can be corrected with laser gum reshaping — a quick, minimally invasive procedure.\n\n## What to think twice about\n\n- **Over-whitening**: Teeth that are too white look artificial and can cause sensitivity\n- **Unnecessary veneers**: Healthy teeth should be preserved when possible\n- **Instagram-driven expectations**: Social media filters create unrealistic standards\n- **Instagram-driven expectations**: Social media filters create unrealistic standards\n\n## Our philosophy\n\nAt ZenithCare Prime Dental, we believe in enhancement, not transformation. Your smile should look like the best version of *you*.`,
   },
   {
     slug: "screen-eyes",
@@ -292,7 +313,9 @@ export const posts = [
     category: "Ophthalmology",
     date: "Apr 18, 2026",
     readTime: "5 min",
-    image: "https://images.unsplash.com/photo-1551884170-09fb70a3a2ed?w=1200&q=80",
+    image: images.blog["screen-eyes"],
+    author: "Dr. Yusuf Akmal",
+    content: `We spend an average of 7+ hours daily looking at screens. While this won't make you blind, it does cause real, treatable discomfort — and some preventable long-term effects.\n\n## Digital eye strain is real\n\nSymptoms include dry eyes, headaches, blurred vision, and neck pain. The cause isn't radiation — it's reduced blinking (we blink 66% less while staring at screens) and sustained near-focus.\n\n## The 20-20-20 rule\n\nEvery 20 minutes, look at something 20 feet away for 20 seconds. This relaxes the ciliary muscle and encourages blinking. It's simple, free, and evidence-backed.\n\n## Blue light: separating fact from fiction\n\n### The myth\nBlue light from screens causes permanent eye damage and macular degeneration.\n\n### The reality\nScreens emit far less blue light than sunlight. There's no strong evidence linking screen blue light to retinal damage. However, blue light exposure before bed *does* suppress melatonin and disrupt sleep.\n\n### The recommendation\n- Blue light glasses: optional for comfort, not medically necessary\n- Night mode on devices: helpful for sleep, not for eye health\n- Sunglasses outdoors: far more important than blue light filters\n\n## What actually protects your eyes\n\n1. **Regular eye exams** — annually if you're over 40 or wear corrective lenses\n2. **Proper lighting** — match screen brightness to ambient light\n3. **Ergonomic positioning** — screen at arm's length, slightly below eye level\n4. **Artificial tears** — preservative-free drops for dry eye relief\n5. **Outdoor time** — natural light exposure reduces myopia progression in children`,
   },
   {
     slug: "back-pain-desk",
@@ -301,7 +324,9 @@ export const posts = [
     category: "Orthopedics",
     date: "Apr 09, 2026",
     readTime: "5 min",
-    image: "https://images.unsplash.com/photo-1518611012118-696072aa579a?w=1200&q=80",
+    image: images.blog["back-pain-desk"],
+    author: "Dr. Marco Tanu",
+    content: `Prolonged sitting is the new smoking for your spine. But you don't need a gym membership or an hour of yoga to fight back. These four moves take 5 minutes and can be done at your desk.\n\n## Why desk work hurts\n\nSitting for 8+ hours compresses spinal discs, tightens hip flexors, weakens glutes, and rounds the upper back. Over time, this creates a predictable pattern of pain: lower back, between the shoulder blades, and neck.\n\n## The 4-move reset\n\n### 1. Cat-cow stretch (60 seconds)\nStand behind your chair, hands on the backrest. Alternate between arching your back (cow) and rounding it (cat). This mobilises the entire spine.\n\n### 2. Hip flexor stretch (60 seconds per side)\nStep one foot forward into a lunge, keeping your back knee straight. Push your hips forward until you feel a stretch in the front of your back thigh. Tight hip flexors are the #1 contributor to desk-related back pain.\n\n### 3. Thoracic rotation (60 seconds per side)\nSit sideways on your chair. Hold the backrest with both hands and gently rotate your upper body toward it. Hold for 5 breaths, then switch sides.\n\n### 4. Glute bridges (60 seconds)\nLie on the floor (or use a yoga mat). Knees bent, feet flat. Lift your hips toward the ceiling, squeeze your glutes at the top, and lower slowly. This reactivates the muscles that sitting shuts off.\n\n## Prevention checklist\n\n- Stand or walk for 5 minutes every hour\n- Set your monitor at eye level\n- Use a chair with lumbar support\n- Consider a standing desk for part of the day\n- Strengthen your core 2–3 times per week\n\n## When to see a specialist\n\nIf pain persists beyond 2 weeks, radiates down your leg, or is accompanied by numbness or tingling, book an appointment with our orthopedic team.`,
   },
 ];
 
@@ -310,22 +335,22 @@ export const testimonials = [
     name: "Diana Kusuma",
     role: "Patient · 2 years",
     rating: 5,
-    text: "The team at MediCare Prime made me feel genuinely cared for. The space is beautiful and the doctors actually listen.",
-    photo: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=400&q=80",
+    text: "The team at ZenithCare Prime made me feel genuinely cared for. The space is beautiful and the doctors actually listen.",
+    photo: images.testimonials["diana-kusuma"],
   },
   {
     name: "Aditya Pranata",
     role: "Patient · 5 years",
     rating: 5,
     text: "Booking online took less than a minute and they followed up by WhatsApp. Best healthcare experience I've had in Jakarta.",
-    photo: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400&q=80",
+    photo: images.testimonials["aditya-pranata"],
   },
   {
     name: "Rina Marlina",
     role: "Mother of two",
     rating: 5,
     text: "Dr. Nadira is incredible with my kids. The pediatric waiting area is calm, warm, and feels like a cozy living room.",
-    photo: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=400&q=80",
+    photo: images.testimonials["rina-marlina"],
   },
 ];
 

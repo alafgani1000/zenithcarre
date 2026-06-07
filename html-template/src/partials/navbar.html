@@ -1,0 +1,290 @@
+<!-- NAVBAR -->
+<header id="navbar" class="fixed top-0 left-0 right-0 z-50 py-4 transition-all duration-300">
+  <div id="navbar-container" class="mx-auto max-w-7xl px-4 sm:px-6 transition-all">
+    <nav class="flex items-center justify-between h-16">
+      <!-- Logo -->
+      <a href="index.html" class="flex items-center gap-2 group">
+        <span class="relative grid place-items-center w-10 h-10 rounded-xl bg-primary text-primary-foreground">
+          <i data-lucide="heart-pulse" class="w-5 h-5"></i>
+          <span class="absolute -bottom-1 -right-1 w-3 h-3 rounded-full bg-amber border-2 border-background"></span>
+        </span>
+        <span class="flex flex-col leading-none">
+          <span class="font-display text-lg text-foreground">ZenithCare</span>
+          <span class="text-[10px] tracking-[0.2em] text-muted-foreground uppercase">Prime Clinic</span>
+        </span>
+      </a>
+
+      <!-- Desktop Links -->
+      <ul class="hidden lg:flex items-center gap-1">
+        <li><a href="index.html" class="nav-link relative px-4 py-2 text-sm font-medium transition-colors rounded-full text-foreground/70 hover:text-foreground">Home</a></li>
+        <li><a href="services.html" class="nav-link relative px-4 py-2 text-sm font-medium transition-colors rounded-full text-foreground/70 hover:text-foreground">Services</a></li>
+        <li><a href="doctors.html" class="nav-link relative px-4 py-2 text-sm font-medium transition-colors rounded-full text-foreground/70 hover:text-foreground">Doctors</a></li>
+        <li><a href="booking.html" class="nav-link relative px-4 py-2 text-sm font-medium transition-colors rounded-full text-foreground/70 hover:text-foreground">Schedule</a></li>
+        <li><a href="blog.html" class="nav-link relative px-4 py-2 text-sm font-medium transition-colors rounded-full text-foreground/70 hover:text-foreground">Blog</a></li>
+        <li><a href="contact.html" class="nav-link relative px-4 py-2 text-sm font-medium transition-colors rounded-full text-foreground/70 hover:text-foreground">Contact</a></li>
+      </ul>
+
+      <!-- Desktop Actions -->
+      <div class="hidden md:flex items-center gap-2">
+        <button id="theme-toggle" aria-label="Toggle dark mode" class="p-2 rounded-full hover:bg-muted transition-colors">
+          <i data-lucide="sun" class="w-4.5 h-4.5 hidden dark:block"></i>
+          <i data-lucide="moon" class="w-4.5 h-4.5 block dark:hidden"></i>
+        </button>
+        <button id="open-login-btn" class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full text-sm font-medium cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 disabled:cursor-not-allowed [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 hover:bg-accent hover:text-accent-foreground h-9 px-4 py-2">
+          Patient Login
+        </button>
+        <a href="booking.html" class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full text-sm font-medium cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 disabled:cursor-not-allowed [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 bg-primary text-primary-foreground shadow hover:bg-primary/90 h-9 px-4 py-2">
+          <i data-lucide="calendar" class="w-4 h-4"></i>
+          Book Appointment
+        </a>
+      </div>
+
+      <!-- Mobile Menu Toggle -->
+      <button id="mobile-menu-btn" aria-label="Toggle menu" class="lg:hidden p-2 rounded-lg hover:bg-muted">
+        <i data-lucide="menu" class="w-5 h-5 menu-icon"></i>
+        <i data-lucide="x" class="w-5 h-5 close-icon hidden"></i>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Mobile Drawer -->
+  <div id="mobile-drawer" class="lg:hidden fixed inset-x-0 top-[72px] mx-3 rounded-2xl glass soft-shadow overflow-hidden transition-all duration-300 max-h-0 opacity-0 pointer-events-none">
+    <ul class="flex flex-col p-4 gap-1">
+      <li><a href="index.html" class="block px-4 py-3 rounded-xl text-foreground/80 hover:bg-muted hover:text-primary font-medium">Home</a></li>
+      <li><a href="services.html" class="block px-4 py-3 rounded-xl text-foreground/80 hover:bg-muted hover:text-primary font-medium">Services</a></li>
+      <li><a href="doctors.html" class="block px-4 py-3 rounded-xl text-foreground/80 hover:bg-muted hover:text-primary font-medium">Doctors</a></li>
+      <li><a href="booking.html" class="block px-4 py-3 rounded-xl text-foreground/80 hover:bg-muted hover:text-primary font-medium">Schedule</a></li>
+      <li><a href="blog.html" class="block px-4 py-3 rounded-xl text-foreground/80 hover:bg-muted hover:text-primary font-medium">Blog</a></li>
+      <li><a href="contact.html" class="block px-4 py-3 rounded-xl text-foreground/80 hover:bg-muted hover:text-primary font-medium">Contact</a></li>
+      <li class="pt-2 border-t mt-2 flex flex-col gap-2">
+        <button id="mobile-theme-toggle" class="flex items-center gap-2 px-4 py-3 rounded-xl text-foreground/80 hover:bg-muted font-medium w-full text-left">
+          <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i><span class="hidden dark:inline">Light Mode</span>
+          <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i><span class="inline dark:hidden">Dark Mode</span>
+        </button>
+        <button id="mobile-open-login-btn" class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full text-sm font-medium cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 disabled:cursor-not-allowed [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 border border-input bg-background shadow-sm hover:bg-accent hover:text-accent-foreground h-9 px-4 py-2 w-full">Patient Login</button>
+        <a href="booking.html" class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full text-sm font-medium cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 disabled:cursor-not-allowed [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 bg-primary text-primary-foreground shadow hover:bg-primary/90 h-9 px-4 py-2 w-full">Book Appointment</a>
+      </li>
+    </ul>
+  </div>
+  <!-- Login Modal -->
+  <div id="login-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/80 invisible opacity-0 transition-all duration-300">
+    <div id="login-modal-content" class="relative w-full max-w-md bg-card border rounded-3xl p-6 soft-shadow translate-y-4 scale-95 transition-all duration-300 mx-4">
+      <!-- Close button -->
+      <button id="close-login-btn" class="absolute right-4 top-4 rounded-sm opacity-70 cursor-pointer transition-opacity hover:opacity-100 focus:outline-none">
+        <i data-lucide="x" class="h-4 w-4"></i>
+      </button>
+      
+      <div class="flex flex-col space-y-1.5 text-center sm:text-left">
+        <h3 class="font-display text-2xl text-foreground">Patient Portal</h3>
+        <p class="text-sm text-muted-foreground mt-1">Enter your credentials to access your medical records and prescriptions.</p>
+      </div>
+
+      <form id="login-form" class="space-y-4 py-4">
+        <div class="space-y-2">
+          <label for="html-login-email" class="text-xs uppercase tracking-wider text-muted-foreground font-medium">Email Address</label>
+          <input id="html-login-email" type="email" placeholder="name@example.com" required class="flex h-9 w-full rounded-xl border border-input bg-transparent px-3 py-1 text-sm shadow-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring" />
+        </div>
+
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <label for="html-login-password" class="text-xs uppercase tracking-wider text-muted-foreground font-medium">Password</label>
+            <button type="button" id="html-forgot-password" class="text-xs text-primary hover:underline">Forgot password?</button>
+          </div>
+          <div class="relative">
+            <input id="html-login-password" type="password" placeholder="••••••••" required class="flex h-9 w-full rounded-xl border border-input bg-transparent px-3 py-1 pr-10 text-sm shadow-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring" />
+            <button type="button" id="toggle-html-password" class="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground">
+              <i data-lucide="eye" class="w-4 h-4" id="eye-icon-show"></i>
+              <i data-lucide="eye-off" class="w-4 h-4 hidden" id="eye-icon-hide"></i>
+            </button>
+          </div>
+        </div>
+
+        <button type="submit" id="html-login-submit" class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full text-sm font-medium bg-primary text-primary-foreground shadow hover:bg-primary/90 h-9 px-4 py-2 w-full mt-2 cursor-pointer">
+          Sign In
+        </button>
+      </form>
+
+      <div class="flex flex-col-reverse sm:flex-row sm:justify-end sm:space-x-2 border-t pt-4 text-center sm:text-left justify-center">
+        <p class="text-xs text-muted-foreground">
+          Don't have a patient account?
+          <button type="button" id="html-register-btn" class="text-primary font-medium hover:underline cursor-pointer">Register here</button>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Toast Notification Container -->
+  <div id="html-toast-container" class="fixed bottom-6 right-6 z-50 flex flex-col gap-2"></div>
+</header>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  // Highlight active link
+  const currentPath = window.location.pathname.split('/').pop() || 'index.html';
+  document.querySelectorAll('.nav-link').forEach(link => {
+    if (link.getAttribute('href') === currentPath) {
+      link.classList.remove('text-foreground/70');
+      link.classList.add('text-primary');
+      link.innerHTML += '<span class="absolute left-1/2 -translate-x-1/2 -bottom-0.5 w-1 h-1 rounded-full bg-primary"></span>';
+    }
+  });
+
+  // Scroll effect
+  const navbar = document.getElementById('navbar');
+  const container = document.getElementById('navbar-container');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 12) {
+      navbar.classList.replace('py-4', 'py-2');
+      container.classList.add('glass', 'rounded-2xl', 'w-[calc(100%-1.5rem)]', 'sm:w-[calc(100%-3rem)]', 'soft-shadow');
+    } else {
+      navbar.classList.replace('py-2', 'py-4');
+      container.classList.remove('glass', 'rounded-2xl', 'w-[calc(100%-1.5rem)]', 'sm:w-[calc(100%-3rem)]', 'soft-shadow');
+    }
+  });
+
+  // Mobile menu
+  const menuBtn = document.getElementById('mobile-menu-btn');
+  const drawer = document.getElementById('mobile-drawer');
+  const menuIcon = menuBtn.querySelector('.menu-icon');
+  const closeIcon = menuBtn.querySelector('.close-icon');
+
+  menuBtn.addEventListener('click', () => {
+    const isOpen = !drawer.classList.contains('opacity-0');
+    if (isOpen) {
+      drawer.classList.add('max-h-0', 'opacity-0', 'pointer-events-none');
+      drawer.classList.remove('max-h-[500px]', 'opacity-100');
+      menuIcon.classList.remove('hidden');
+      closeIcon.classList.add('hidden');
+    } else {
+      drawer.classList.remove('max-h-0', 'opacity-0', 'pointer-events-none');
+      drawer.classList.add('max-h-[500px]', 'opacity-100');
+      menuIcon.classList.add('hidden');
+      closeIcon.classList.remove('hidden');
+    }
+  });
+
+  // Dark mode
+  const toggleTheme = () => {
+    const isDark = document.documentElement.classList.toggle('dark');
+    localStorage.setItem('zenithcare-theme', isDark ? 'dark' : 'light');
+  };
+  document.getElementById('theme-toggle')?.addEventListener('click', toggleTheme);
+  document.getElementById('mobile-theme-toggle')?.addEventListener('click', toggleTheme);
+
+  // Login Modal Handling
+  const loginModal = document.getElementById('login-modal');
+  const loginModalContent = document.getElementById('login-modal-content');
+  const openLoginBtn = document.getElementById('open-login-btn');
+  const mobileOpenLoginBtn = document.getElementById('mobile-open-login-btn');
+  const closeLoginBtn = document.getElementById('close-login-btn');
+  const loginForm = document.getElementById('login-form');
+  const loginSubmit = document.getElementById('html-login-submit');
+  const togglePassBtn = document.getElementById('toggle-html-password');
+  const passInput = document.getElementById('html-login-password');
+  const eyeIconShow = document.getElementById('eye-icon-show');
+  const eyeIconHide = document.getElementById('eye-icon-hide');
+
+  const openLogin = () => {
+    loginModal.classList.remove('invisible', 'opacity-0');
+    loginModal.classList.add('visible', 'opacity-100');
+    loginModalContent.classList.remove('translate-y-4', 'scale-95');
+    loginModalContent.classList.add('translate-y-0', 'scale-100');
+    // close mobile drawer if open
+    drawer.classList.add('max-h-0', 'opacity-0', 'pointer-events-none');
+    drawer.classList.remove('max-h-[500px]', 'opacity-100');
+    menuIcon.classList.remove('hidden');
+    closeIcon.classList.add('hidden');
+    if (typeof lucide !== 'undefined') lucide.createIcons();
+  };
+
+  const closeLogin = () => {
+    loginModal.classList.remove('visible', 'opacity-100');
+    loginModal.classList.add('invisible', 'opacity-0');
+    loginModalContent.classList.remove('translate-y-0', 'scale-100');
+    loginModalContent.classList.add('translate-y-4', 'scale-95');
+  };
+
+  openLoginBtn?.addEventListener('click', openLogin);
+  mobileOpenLoginBtn?.addEventListener('click', openLogin);
+  closeLoginBtn?.addEventListener('click', closeLogin);
+
+  // Click outside to close
+  loginModal?.addEventListener('click', (e) => {
+    if (e.target === loginModal) {
+      closeLogin();
+    }
+  });
+
+  // Toggle password visibility
+  togglePassBtn?.addEventListener('click', () => {
+    const isPass = passInput.getAttribute('type') === 'password';
+    passInput.setAttribute('type', isPass ? 'text' : 'password');
+    eyeIconShow.classList.toggle('hidden', isPass);
+    eyeIconHide.classList.toggle('hidden', !isPass);
+  });
+
+  // Show dynamic toast notifications
+  window.showHtmlToast = (message, type = 'success') => {
+    const container = document.getElementById('html-toast-container');
+    if (!container) return;
+
+    const toast = document.createElement('div');
+    toast.className = 'flex items-center gap-3 bg-card border rounded-2xl p-4 soft-shadow text-sm w-80 translate-y-4 opacity-0 transition-all duration-300';
+    
+    let icon = '<i data-lucide="check" class="w-4 h-4 text-success"></i>';
+    if (type === 'error') {
+      icon = '<i data-lucide="alert-circle" class="w-4 h-4 text-destructive"></i>';
+    } else if (type === 'info') {
+      icon = '<i data-lucide="info" class="w-4 h-4 text-primary"></i>';
+    }
+
+    toast.innerHTML = `
+      <div class="grid place-items-center w-8 h-8 rounded-full bg-mint">${icon}</div>
+      <div class="flex-1 font-medium text-foreground">${message}</div>
+    `;
+
+    container.appendChild(toast);
+    if (typeof lucide !== 'undefined') lucide.createIcons();
+
+    // Trigger animation
+    setTimeout(() => {
+      toast.classList.remove('translate-y-4', 'opacity-0');
+      toast.classList.add('translate-y-0', 'opacity-100');
+    }, 10);
+
+    // Remove after 3s
+    setTimeout(() => {
+      toast.classList.remove('translate-y-0', 'opacity-100');
+      toast.classList.add('translate-y-4', 'opacity-0');
+      setTimeout(() => toast.remove(), 300);
+    }, 3000);
+  };
+
+  document.getElementById('html-forgot-password')?.addEventListener('click', () => {
+    window.showHtmlToast('Password reset link has been sent to your email (Demo).', 'info');
+  });
+
+  document.getElementById('html-register-btn')?.addEventListener('click', () => {
+    window.showHtmlToast('Registration is currently open via the Clinic Front Desk.', 'info');
+  });
+
+  // Handle Form Submission
+  loginForm?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    loginSubmit.disabled = true;
+    loginSubmit.textContent = 'Signing in...';
+
+    setTimeout(() => {
+      loginSubmit.disabled = false;
+      loginSubmit.textContent = 'Sign In';
+      window.showHtmlToast('Successfully logged in to Patient Portal!');
+      closeLogin();
+      loginForm.reset();
+      // restore eye icon state
+      passInput.setAttribute('type', 'password');
+      eyeIconShow.classList.remove('hidden');
+      eyeIconHide.classList.add('hidden');
+    }, 1200);
+  });
+});
+</script>

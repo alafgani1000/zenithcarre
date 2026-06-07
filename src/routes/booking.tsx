@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { Check, ChevronRight, ChevronLeft, CalendarCheck, Sparkles, Share2 } from "lucide-react";
+import { Check, ChevronRight, ChevronLeft, CalendarCheck, Sparkles, Share2, AlertCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -10,9 +10,19 @@ import { Badge } from "@/components/ui/badge";
 import { toast } from "sonner";
 import { doctors, services } from "@/lib/clinic-data";
 import { PageHero } from "@/components/layout/PageHero";
+import { validateStep } from "@/lib/booking-schema";
+
+import { PageSkeleton } from "@/components/layout/PageSkeleton";
 
 export const Route = createFileRoute("/booking")({
   component: BookingPage,
+  pendingComponent: PageSkeleton,
+  head: () => ({
+    meta: [
+      { title: "Book Appointment — ZenithCare Prime Clinic" },
+      { name: "description", content: "Reserve your appointment in 60 seconds with our easy 5-step booking wizard." },
+    ],
+  }),
 });
 
 const steps = ["Service", "Schedule", "Patient", "Confirm", "Done"];
@@ -33,11 +43,23 @@ function BookingPage() {
     payment: "self",
   });
 
+  const [errors, setErrors] = useState<string[]>([]);
+
   const update = <K extends keyof typeof data>(k: K, v: (typeof data)[K]) =>
     setData((d) => ({ ...d, [k]: v }));
 
-  const next = () => setStep((s) => Math.min(s + 1, steps.length - 1));
-  const prev = () => setStep((s) => Math.max(s - 1, 0));
+  const tryNext = () => {
+    const result = validateStep(step, data);
+    if (result === true) {
+      setErrors([]);
+      if (step === 3) toast.success("Appointment confirmed!", { description: "A confirmation has been sent via WhatsApp." });
+      setStep((s) => Math.min(s + 1, steps.length - 1));
+    } else {
+      setErrors(result);
+      toast.error("Please fill in all required fields");
+    }
+  };
+  const prev = () => { setErrors([]); setStep((s) => Math.max(s - 1, 0)); };
 
   return (
     <>
@@ -81,18 +103,27 @@ function BookingPage() {
               {step === 4 && <StepDone />}
             </div>
 
+            {/* Validation errors */}
+            {errors.length > 0 && (
+              <div className="mt-6 rounded-2xl border-2 border-destructive/30 bg-destructive/5 p-4">
+                <div className="flex items-center gap-2 text-destructive font-medium text-sm mb-2">
+                  <AlertCircle className="w-4 h-4" />
+                  Please fix the following:
+                </div>
+                <ul className="space-y-1">
+                  {errors.map((e, i) => (
+                    <li key={i} className="text-sm text-destructive/80 pl-6">• {e}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
             {step < steps.length - 1 && (
-              <div className="mt-10 flex justify-between border-t pt-6">
+              <div className="mt-6 flex justify-between border-t pt-6">
                 <Button variant="outline" onClick={prev} disabled={step === 0} className="rounded-full">
                   <ChevronLeft className="w-4 h-4" /> Back
                 </Button>
-                <Button
-                  onClick={() => {
-                    if (step === 3) toast.success("Appointment confirmed!", { description: "A confirmation has been sent via WhatsApp." });
-                    next();
-                  }}
-                  className="rounded-full"
-                >
+                <Button onClick={tryNext} className="rounded-full">
                   {step === 3 ? "Confirm appointment" : "Continue"}
                   <ChevronRight className="w-4 h-4" />
                 </Button>

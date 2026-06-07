@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  {{> head }}
+  <title>Book Appointment — ZenithCare Prime Clinic</title>
+  <meta name="description" content="Reserve your appointment in 60 seconds with our easy 5-step booking wizard." />
+</head>
+<body class="min-h-screen bg-background font-sans text-foreground antialiased selection:bg-primary/20 selection:text-primary">
+
+  {{> navbar }}
+
+  <main class="pt-20">
+    <!-- PAGE HERO -->
+    <section class="relative overflow-hidden">
+      <div class="mesh-hero absolute inset-0 -z-10 opacity-70"></div>
+      <div class="mx-auto max-w-7xl px-6 py-20 lg:py-24 text-center">
+        <p class="text-sm uppercase tracking-[0.25em] text-primary font-medium">Book an Appointment</p>
+        <h1 class="mt-4 font-display text-5xl sm:text-6xl">Reserve your slot in 60 seconds</h1>
+      </div>
+    </section>
+
+    <!-- BOOKING WIZARD -->
+    <section class="pb-24">
+      <div class="mx-auto max-w-4xl px-6">
+        <div class="rounded-3xl border bg-card p-6 soft-shadow">
+          <!-- Progress -->
+          <div class="flex items-center justify-between" id="progress-bar"></div>
+
+          <!-- Step content -->
+          <div class="mt-10" id="step-content"></div>
+
+          <!-- Error messages -->
+          <div id="error-box" class="hidden mt-6 rounded-2xl border-2 border-destructive/30 bg-destructive/5 p-4">
+            <div class="flex items-center gap-2 text-destructive font-medium text-sm mb-2">
+              <i data-lucide="alert-circle" class="w-4 h-4"></i> Please fix the following:
+            </div>
+            <ul id="error-list" class="space-y-1"></ul>
+          </div>
+
+          <!-- Nav buttons -->
+          <div id="nav-buttons" class="mt-6 flex justify-between border-t pt-6">
+            <button id="btn-back" onclick="prevStep()" class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full text-sm font-medium border border-input bg-background shadow-sm hover:bg-accent hover:text-accent-foreground h-9 px-4 py-2 disabled:opacity-50 disabled:pointer-events-none">
+              <i data-lucide="chevron-left" class="w-4 h-4"></i> Back
+            </button>
+            <button id="btn-next" onclick="nextStep()" class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full text-sm font-medium bg-primary text-primary-foreground shadow hover:bg-primary/90 h-9 px-4 py-2">
+              Continue <i data-lucide="chevron-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  {{> footer }}
+
+  <script>
+  const services = [
+    { slug:'cardiology', name:'Cardiology', icon:'heart', duration:'45–60 min', price:'$80 – $220', doctors:['Dr. Amelia Hartono','Dr. Reza Pratama'] },
+    { slug:'neurology', name:'Neurology', icon:'brain', duration:'45 min', price:'$90 – $240', doctors:['Dr. Surya Wibawa'] },
+    { slug:'orthopedics', name:'Orthopedics', icon:'bone', duration:'45 min', price:'$85 – $260', doctors:['Dr. Marco Tanu'] },
+    { slug:'internal-medicine', name:'Internal Medicine', icon:'stethoscope', duration:'30 min', price:'$50 – $140', doctors:['Dr. Putri Anjani','Dr. Hadi Mulia'] },
+    { slug:'dental', name:'Dental & Oral', icon:'smile', duration:'30–90 min', price:'$40 – $1,200', doctors:['Dr. Salsa Pradipta'] },
+    { slug:'pediatrics', name:'Pediatrics', icon:'baby', duration:'30 min', price:'$45 – $130', doctors:['Dr. Nadira Larasati'] },
+    { slug:'ophthalmology', name:'Ophthalmology', icon:'eye', duration:'30 min', price:'$60 – $180', doctors:['Dr. Yusuf Akmal'] },
+    { slug:'mental-health', name:'Psychology & Mental Health', icon:'sparkles', duration:'60 min', price:'$70 – $180', doctors:['Dr. Larissa Damayanti'] },
+  ];
+
+  const doctors = [
+    { id:'amelia-hartono', name:'Dr. Amelia Hartono', specialty:'Cardiology', photo:'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=200&q=80' },
+    { id:'surya-wibawa', name:'Dr. Surya Wibawa', specialty:'Neurology', photo:'https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=200&q=80' },
+    { id:'salsa-pradipta', name:'Dr. Salsa Pradipta', specialty:'Dental & Oral', photo:'https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=200&q=80' },
+    { id:'putri-anjani', name:'Dr. Putri Anjani', specialty:'Internal Medicine', photo:'https://images.unsplash.com/photo-1594824476967-48c8b964273f?w=200&q=80' },
+    { id:'nadira-larasati', name:'Dr. Nadira Larasati', specialty:'Pediatrics', photo:'https://images.unsplash.com/photo-1551601651-2a8555f1a136?w=200&q=80' },
+    { id:'marco-tanu', name:'Dr. Marco Tanu', specialty:'Orthopedics', photo:'https://images.unsplash.com/photo-1537368910025-700350fe46c7?w=200&q=80' },
+  ];
+
+  const steps = ['Service','Schedule','Patient','Confirm','Done'];
+  let step = 0;
+  const data = { service:'cardiology', doctor:'amelia-hartono', date:'', time:'', name:'', phone:'', email:'', dob:'', gender:'', notes:'', payment:'self' };
+
+  function renderProgress() {
+    document.getElementById('progress-bar').innerHTML = steps.map((label, i) => `
+      <div class="flex-1 flex items-center">
+        <div class="flex flex-col items-center flex-1">
+          <div class="w-9 h-9 grid place-items-center rounded-full text-sm font-medium transition-colors ${i < step ? 'bg-primary text-primary-foreground' : i === step ? 'bg-amber text-foreground ring-4 ring-amber/30' : 'bg-mint text-muted-foreground'}">
+            ${i < step ? '<i data-lucide="check" class="w-4 h-4"></i>' : i + 1}
+          </div>
+          <p class="mt-2 text-xs ${i === step ? 'text-primary font-medium' : 'text-muted-foreground'} hidden sm:block">${label}</p>
+        </div>
+        ${i < steps.length - 1 ? `<div class="h-0.5 flex-1 -mt-6 ${i < step ? 'bg-primary' : 'bg-mint'}"></div>` : ''}
+      </div>`).join('');
+  }
+
+  function renderStep() {
+    renderProgress();
+    const content = document.getElementById('step-content');
+    const navBtns = document.getElementById('nav-buttons');
+    const btnBack = document.getElementById('btn-back');
+    const btnNext = document.getElementById('btn-next');
+
+    navBtns.classList.toggle('hidden', step === steps.length - 1);
+    if (btnBack) btnBack.disabled = step === 0;
+    if (btnNext) btnNext.innerHTML = step === 3
+      ? 'Confirm appointment <i data-lucide="chevron-right" class="w-4 h-4"></i>'
+      : 'Continue <i data-lucide="chevron-right" class="w-4 h-4"></i>';
+
+    if (step === 0) content.innerHTML = renderStepService();
+    else if (step === 1) content.innerHTML = renderStepSchedule();
+    else if (step === 2) content.innerHTML = renderStepPatient();
+    else if (step === 3) content.innerHTML = renderStepConfirm();
+    else content.innerHTML = renderStepDone();
+
+    if (typeof lucide !== 'undefined') lucide.createIcons();
+  }
+
+  function renderStepService() {
+    const svcCards = services.map(s => `
+      <button onclick="selectService('${s.slug}')" class="text-left rounded-2xl p-4 border-2 transition-all ${data.service === s.slug ? 'border-primary bg-mint/40' : 'border-border hover:border-primary/40'}">
+        <div class="flex items-center gap-3">
+          <span class="w-10 h-10 rounded-xl bg-mint grid place-items-center text-primary"><i data-lucide="${s.icon}" class="w-5 h-5"></i></span>
+          <div><p class="font-medium">${s.name}</p><p class="text-xs text-muted-foreground">${s.duration} · ${s.price}</p></div>
+        </div>
+      </button>`).join('');
+
+    const activeSvc = services.find(x => x.slug === data.service);
+    const doctorOptions = doctors.filter(d => activeSvc ? activeSvc.doctors.includes(d.name) : true);
+    const listToRender = doctorOptions.length ? doctorOptions : doctors;
+
+    const docCards = listToRender.map(d => `
+      <button onclick="selectDoctor('${d.id}')" class="text-left rounded-2xl p-4 border-2 transition-all flex gap-3 items-center ${data.doctor === d.id ? 'border-primary bg-mint/40' : 'border-border hover:border-primary/40'}">
+        <img src="${d.photo}" alt="${d.name}" class="w-12 h-12 rounded-full object-cover ring-2 ring-primary/20" />
+        <div><p class="font-medium">${d.name}</p><p class="text-xs text-muted-foreground">${d.specialty}</p></div>
+      </button>`).join('');
+
+    return `<div class="space-y-8">
+      <div><h3 class="font-display text-2xl">Choose a service</h3><div class="mt-4 grid sm:grid-cols-2 gap-3">${svcCards}</div></div>
+      <div><h3 class="font-display text-2xl">Choose a doctor</h3><div class="mt-4 grid sm:grid-cols-2 gap-3">${docCards}</div></div>
+    </div>`;
+  }
+
+  function renderStepSchedule() {
+    const today = new Date();
+    const days = Array.from({length: 14}).map((_, i) => {
+      const d = new Date(today); d.setDate(today.getDate() + i);
+      const key = d.toISOString().slice(0,10);
+      const active = data.date === key;
+      return `<button onclick="selectDate('${key}')" class="rounded-2xl p-3 text-center transition-all ${active ? 'bg-primary text-primary-foreground' : 'bg-mint/40 hover:bg-mint'}">
+        <p class="text-xs uppercase tracking-wider">${d.toLocaleDateString('en',{weekday:'short'})}</p>
+        <p class="mt-1 font-display text-xl">${d.getDate()}</p>
+        <p class="text-[10px] opacity-70">${d.toLocaleDateString('en',{month:'short'})}</p>
+      </button>`;
+    }).join('');
+
+    const slots = {Morning:['08:00','08:30','09:00','09:30','10:00','10:30'],Afternoon:['13:00','13:30','14:00','14:30','15:00'],Evening:['18:00','18:30','19:00','19:30','20:00']};
+    const timeSlots = Object.entries(slots).map(([part, times]) => {
+      const btns = times.map((t, i) => {
+        const status = i % 5 === 0 ? 'full' : i % 3 === 0 ? 'limited' : 'open';
+        const active = data.time === t;
+        const cls = active ? 'bg-primary text-primary-foreground' : status === 'full' ? 'bg-mint/30 text-muted-foreground line-through cursor-not-allowed' : status === 'limited' ? 'bg-amber/30 hover:bg-amber/50' : 'bg-mint/40 hover:bg-mint';
+        return `<button ${status==='full'?'disabled':''} onclick="selectTime('${t}')" class="px-4 py-2 rounded-full text-sm font-mono transition-colors ${cls}">${t}</button>`;
+      }).join('');
+      return `<div><p class="text-xs uppercase tracking-[0.2em] text-muted-foreground mb-2">${part}</p><div class="flex flex-wrap gap-2">${btns}</div></div>`;
+    }).join('');
+
+    return `<div class="space-y-8">
+      <div><h3 class="font-display text-2xl">Pick a date</h3><div class="mt-4 grid grid-cols-4 sm:grid-cols-7 gap-2">${days}</div></div>
+      <div>
+        <h3 class="font-display text-2xl">Pick a time</h3>
+        <div class="mt-4 space-y-5">${timeSlots}</div>
+        <p class="mt-4 text-xs text-muted-foreground flex gap-4">
+          <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-mint"></span> Available</span>
+          <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-amber"></span> Limited</span>
+          <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-foreground/20"></span> Full</span>
+        </p>
+      </div>
+    </div>`;
+  }
+
+  function renderStepPatient() {
+    return `<div class="space-y-5">
+      <h3 class="font-display text-2xl">Tell us about you</h3>
+      <div class="grid sm:grid-cols-2 gap-4">
+        <div><label class="text-xs uppercase tracking-wider text-muted-foreground">Full name *</label>
+          <div class="mt-2"><input id="f-name" value="${data.name}" oninput="data.name=this.value" placeholder="Your full name" class="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-sm shadow-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring" /></div></div>
+        <div><label class="text-xs uppercase tracking-wider text-muted-foreground">Date of birth *</label>
+          <div class="mt-2"><input id="f-dob" type="date" value="${data.dob}" oninput="data.dob=this.value" class="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-sm shadow-sm focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring" /></div></div>
+        <div><label class="text-xs uppercase tracking-wider text-muted-foreground">Phone / WhatsApp *</label>
+          <div class="mt-2"><input id="f-phone" value="${data.phone}" oninput="data.phone=this.value" placeholder="+62 8xx" class="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-sm shadow-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring" /></div></div>
+        <div><label class="text-xs uppercase tracking-wider text-muted-foreground">Email</label>
+          <div class="mt-2"><input id="f-email" type="email" value="${data.email}" oninput="data.email=this.value" placeholder="you@example.com" class="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-sm shadow-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring" /></div></div>
+        <div><label class="text-xs uppercase tracking-wider text-muted-foreground">Gender *</label>
+          <div class="mt-4 flex gap-4">
+            ${['Female','Male','Other'].map(g => `<label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="gender" value="${g}" ${data.gender===g?'checked':''} onchange="data.gender=this.value" class="accent-primary" /><span class="text-sm">${g}</span></label>`).join('')}
+          </div></div>
+        <div><label class="text-xs uppercase tracking-wider text-muted-foreground">Insurance / BPJS number</label>
+          <div class="mt-2"><input placeholder="Optional" class="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-sm shadow-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring" /></div></div>
+      </div>
+      <div><label class="text-xs uppercase tracking-wider text-muted-foreground">What brings you in? *</label>
+        <div class="mt-2"><textarea id="f-notes" oninput="data.notes=this.value" rows="4" placeholder="Briefly describe your symptoms or reason for the visit." class="flex w-full rounded-md border border-input bg-transparent px-3 py-2 text-sm shadow-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring">${data.notes}</textarea></div></div>
+    </div>`;
+  }
+
+  function renderStepConfirm() {
+    const svc = services.find(s => s.slug === data.service);
+    const doc = doctors.find(d => d.id === data.doctor);
+    const row = (k, v) => `<div class="flex justify-between gap-4"><span class="text-muted-foreground">${k}</span><span class="font-medium text-right">${v||'—'}</span></div>`;
+    const payOpts = [{v:'self',l:'Self-pay'},{v:'bpjs',l:'BPJS'},{v:'insurance',l:'Private insurance'},{v:'clinic',l:'Pay at clinic'}];
+
+    return `<div class="space-y-6">
+      <h3 class="font-display text-2xl">Confirm your visit</h3>
+      <div class="rounded-2xl border-2 border-dashed border-primary/30 p-5 bg-mint/30 space-y-3 text-sm">
+        ${row('Service', svc?.name)}
+        ${row('Doctor', doc?.name)}
+        ${row('Date', data.date)}
+        ${row('Time', data.time)}
+        ${row('Patient', data.name)}
+        ${row('Contact', data.phone)}
+        ${row('Estimated', svc?.price)}
+      </div>
+      <div>
+        <p class="text-xs uppercase tracking-wider text-muted-foreground mb-3">Payment method</p>
+        <div class="grid sm:grid-cols-2 gap-2">
+          ${payOpts.map(o => `<label class="flex items-center gap-3 rounded-2xl border-2 p-4 cursor-pointer ${data.payment===o.v?'border-primary bg-mint/40':'border-border'}">
+            <input type="radio" name="payment" value="${o.v}" ${data.payment===o.v?'checked':''} onchange="data.payment=this.value;renderStep()" class="accent-primary" />
+            <span>${o.l}</span>
+          </label>`).join('')}
+        </div>
+      </div>
+    </div>`;
+  }
+
+  function renderStepDone() {
+    const code = 'MCP-' + Math.random().toString(36).slice(2,8).toUpperCase();
+    return `<div class="text-center py-6">
+      <div class="mx-auto w-20 h-20 rounded-full bg-success/15 grid place-items-center text-success">
+        <i data-lucide="calendar-check" class="w-10 h-10"></i>
+      </div>
+      <h3 class="mt-6 font-display text-3xl">You're booked!</h3>
+      <p class="mt-2 text-muted-foreground max-w-md mx-auto">Your appointment is confirmed. We've sent the details to your phone and email.</p>
+      <div class="mt-6 inline-flex items-center rounded-full bg-mint text-primary border-0 px-5 py-2 font-mono text-base">${code}</div>
+      <div class="mt-8 flex flex-wrap justify-center gap-3">
+        <button class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full text-sm font-medium border border-input bg-background shadow-sm hover:bg-accent h-9 px-4 py-2">
+          <i data-lucide="sparkles" class="w-4 h-4"></i> Add to calendar
+        </button>
+        <button class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full text-sm font-medium border border-input bg-background shadow-sm hover:bg-accent h-9 px-4 py-2">
+          <i data-lucide="share-2" class="w-4 h-4"></i> Share via WhatsApp
+        </button>
+        <a href="index.html" class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full text-sm font-medium bg-primary text-primary-foreground shadow hover:bg-primary/90 h-9 px-4 py-2">Back to home</a>
+      </div>
+    </div>`;
+  }
+
+  function selectService(slug) {
+    data.service = slug;
+    const s = services.find(x => x.slug === slug);
+    const first = doctors.find(d => s && s.doctors.includes(d.name));
+    if (first) {
+      data.doctor = first.id;
+    }
+    renderStep();
+  }
+  
+  function selectDoctor(id) { data.doctor = id; renderStep(); }
+  function selectDate(d) { data.date = d; renderStep(); }
+  function selectTime(t) { data.time = t; renderStep(); }
+
+  function validate() {
+    const errs = [];
+    if (step === 1) {
+      if (!data.date) errs.push('Please select a date.');
+      if (!data.time) errs.push('Please select a time slot.');
+    } else if (step === 2) {
+      if (!data.name.trim()) errs.push('Full name is required.');
+      if (!data.phone.trim()) errs.push('Phone number is required.');
+      if (!data.dob) errs.push('Date of birth is required.');
+      if (!data.gender) errs.push('Gender is required.');
+      if (!data.notes.trim()) errs.push('Please describe the reason for your visit.');
+    }
+    return errs;
+  }
+
+  function showErrors(errs) {
+    const box = document.getElementById('error-box');
+    const list = document.getElementById('error-list');
+    if (errs.length) {
+      box.classList.remove('hidden');
+      list.innerHTML = errs.map(e => `<li class="text-sm text-destructive/80 pl-6">• ${e}</li>`).join('');
+    } else {
+      box.classList.add('hidden');
+    }
+  }
+
+  function nextStep() {
+    const errs = validate();
+    showErrors(errs);
+    if (errs.length) return;
+    step = Math.min(step + 1, steps.length - 1);
+    renderStep();
+  }
+
+  function prevStep() {
+    showErrors([]);
+    step = Math.max(step - 1, 0);
+    renderStep();
+  }
+
+  // Parse query parameters for pre-selection
+  const params = new URLSearchParams(window.location.search);
+  const paramService = params.get('service');
+  const paramDoctor = params.get('doctor');
+
+  if (paramService) {
+    const s = services.find(x => x.slug === paramService);
+    if (s) {
+      data.service = s.slug;
+      const firstDoc = doctors.find(d => s.doctors.includes(d.name));
+      if (firstDoc) {
+        data.doctor = firstDoc.id;
+      }
+    }
+  } else if (paramDoctor) {
+    const d = doctors.find(x => x.id === paramDoctor);
+    if (d) {
+      data.doctor = d.id;
+      const s = services.find(x => x.doctors.includes(d.name));
+      if (s) {
+        data.service = s.slug;
+      }
+    }
+  }
+
+  renderStep();
+  </script>
+
+</body>
+</html>

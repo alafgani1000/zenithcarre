@@ -16,21 +16,45 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { services, doctors, posts, testimonials, stats } from "@/lib/clinic-data";
+import { images } from "@/lib/images";
+import { AnimateOnScroll } from "@/hooks/use-animate-on-scroll";
 
 export const Route = createFileRoute("/")({
   component: HomePage,
+  head: () => ({
+    meta: [
+      { title: "ZenithCare Prime Clinic — Premium & Modern Clinical Care in Jakarta" },
+      {
+        name: "description",
+        content:
+          "ZenithCare Prime Clinic provides world-class family medicine, cardiology, pediatrics, orthopedics, and dental services with 25+ board-certified doctors. Book online.",
+      },
+    ],
+  }),
 });
 
 function HomePage() {
   return (
     <>
       <Hero />
-      <Services />
-      <FeaturedDoctors />
-      <WhyChooseUs />
-      <Testimonials />
-      <BlogPreview />
-      <CTABanner />
+      <AnimateOnScroll>
+        <Services />
+      </AnimateOnScroll>
+      <AnimateOnScroll>
+        <FeaturedDoctors />
+      </AnimateOnScroll>
+      <AnimateOnScroll>
+        <WhyChooseUs />
+      </AnimateOnScroll>
+      <AnimateOnScroll>
+        <Testimonials />
+      </AnimateOnScroll>
+      <AnimateOnScroll>
+        <BlogPreview />
+      </AnimateOnScroll>
+      <AnimateOnScroll>
+        <CTABanner />
+      </AnimateOnScroll>
     </>
   );
 }
@@ -85,7 +109,7 @@ function Hero() {
         <div className="lg:col-span-5 relative">
           <div className="relative aspect-[4/5] rounded-[2.5rem] overflow-hidden soft-shadow">
             <img
-              src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=1200&q=80"
+              src={images.hero.main}
               alt="Doctor caring for a patient"
               className="w-full h-full object-cover"
               loading="eager"
@@ -97,7 +121,7 @@ function Hero() {
           <div className="absolute -left-4 lg:-left-12 bottom-10 glass rounded-2xl p-4 w-64 soft-shadow">
             <div className="flex items-center gap-3">
               <img
-                src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=200&q=80"
+                src={images.hero.doctorCard}
                 alt="Dr. Amelia"
                 className="w-12 h-12 rounded-full object-cover ring-2 ring-primary"
               />
@@ -279,7 +303,7 @@ function WhyChooseUs() {
         <div className="relative">
           <div className="aspect-square rounded-[2.5rem] overflow-hidden soft-shadow">
             <img
-              src="https://images.unsplash.com/photo-1631815588090-d4bfec5b1ccb?w=1000&q=80"
+              src={images.whyUs.interior}
               alt="Modern clinic interior"
               className="w-full h-full object-cover"
             />
@@ -290,7 +314,7 @@ function WhyChooseUs() {
           </div>
         </div>
         <div>
-          <p className="text-sm uppercase tracking-[0.2em] text-primary font-medium">Why MediCare Prime</p>
+          <p className="text-sm uppercase tracking-[0.2em] text-primary font-medium">Why ZenithCare Prime</p>
           <h2 className="mt-3 font-display text-4xl sm:text-5xl">
             A clinic that feels less <em className="text-primary">clinical</em>.
           </h2>

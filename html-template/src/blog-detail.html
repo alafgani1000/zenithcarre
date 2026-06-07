@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  {{> head }}
+  <title>Blog Post — ZenithCare Prime Clinic</title>
+</head>
+<body class="min-h-screen bg-background font-sans text-foreground antialiased selection:bg-primary/20 selection:text-primary">
+
+  {{> navbar }}
+
+  <main class="pt-20">
+    <!-- Hero -->
+    <section class="relative overflow-hidden">
+      <div class="mesh-hero absolute inset-0 -z-10 opacity-70"></div>
+      <div class="mx-auto max-w-4xl px-6 py-16 lg:py-20">
+        <a href="blog.html" class="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary mb-6">
+          <i data-lucide="arrow-left" class="w-4 h-4"></i> Back to articles
+        </a>
+        <br />
+        <span class="inline-flex items-center border px-2.5 py-0.5 text-xs font-semibold rounded-full bg-mint text-primary border-0" id="post-category"></span>
+        <h1 class="mt-4 font-display text-4xl sm:text-5xl leading-tight" id="post-title"></h1>
+        <div class="mt-6 flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
+          <span class="flex items-center gap-1.5"><i data-lucide="user" class="w-4 h-4"></i> <span id="post-author"></span></span>
+          <span class="flex items-center gap-1.5"><i data-lucide="calendar" class="w-4 h-4"></i> <span id="post-date"></span></span>
+          <span class="flex items-center gap-1.5"><i data-lucide="clock" class="w-4 h-4"></i> <span id="post-readtime"></span> read</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured image -->
+    <div class="mx-auto max-w-4xl px-6 -mt-2">
+      <div class="rounded-3xl overflow-hidden soft-shadow">
+        <img id="post-image" src="" alt="" class="w-full aspect-[16/9] object-cover" loading="eager" />
+      </div>
+    </div>
+
+    <!-- Content -->
+    <article class="mx-auto max-w-3xl px-6 py-12 lg:py-16 space-y-4" id="post-body">
+    </article>
+
+    <!-- Related articles -->
+    <section class="py-16 bg-gradient-to-b from-background to-mint/30" id="related-section">
+      <div class="mx-auto max-w-4xl px-6">
+        <h2 class="font-display text-3xl mb-8">Related articles</h2>
+        <div class="grid sm:grid-cols-2 gap-6" id="related-grid">
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="py-12">
+      <div class="mx-auto max-w-4xl px-6">
+        <div class="rounded-3xl bg-primary text-primary-foreground p-8 sm:p-12 text-center soft-shadow">
+          <h2 class="font-display text-3xl">Have questions?</h2>
+          <p class="mt-3 text-primary-foreground/80 max-w-md mx-auto">
+            Our specialists are ready to help. Book a consultation today.
+          </p>
+          <a href="booking.html" class="inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 shadow h-11 px-8 rounded-full mt-6 bg-white text-primary hover:bg-white/90">
+            Book Appointment
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  {{> footer }}
+
+  <script>
+    const posts = [
+      {
+        slug: "heart-health-30s",
+        title: "Heart health checks you should not skip in your 30s",
+        excerpt: "Five simple screenings that quietly protect decades of life ahead.",
+        category: "Cardiology",
+        date: "May 18, 2026",
+        readTime: "6 min",
+        image: "https://images.unsplash.com/photo-1505751172876-fa1923c5c528?w=1200&q=80",
+        author: "Dr. Amelia Hartono",
+        content: `Your 30s might feel early for cardiac check-ups, but silent risk factors—elevated cholesterol, borderline blood pressure, early insulin resistance—often take root in this decade.\n\n## Why your 30s matter\n\nHeart disease remains the #1 cause of death globally. By the time symptoms appear, arterial damage may already be significant. The good news: early detection through routine screening changes outcomes dramatically.\n\n## The five checks\n\n### 1. Lipid Panel\nA simple blood test measures your total cholesterol, LDL ("bad"), HDL ("good"), and triglycerides. Ideally done fasting, every 4–6 years starting at age 20—but annually if you have risk factors.\n\n### 2. Blood Pressure Measurement\nHypertension is often called the "silent killer." A reading above 130/80 mmHg warrants lifestyle changes and follow-up. Get measured at every clinic visit.\n\n### 3. Fasting Blood Glucose\nPre-diabetes affects millions without their knowledge. A fasting glucose above 100 mg/dL or HbA1c above 5.7% signals the need for intervention.\n\n### 4. Body Composition Assessment\nBMI alone can be misleading. Waist circumference and body fat percentage give a more accurate picture of cardiovascular risk.\n\n### 5. Resting ECG\nA baseline electrocardiogram in your 30s provides a reference for future comparison. Quick, painless, and invaluable.\n\n## Take action\n\nBook your annual health screening at ZenithCare Prime. Our cardiology team will guide you through a personalised prevention plan based on your results.`
+      },
+      {
+        slug: "kids-immunity",
+        title: "Building kids' immunity through the seasons",
+        excerpt: "What pediatricians actually recommend — beyond the vitamin aisle.",
+        category: "Pediatrics",
+        date: "May 12, 2026",
+        readTime: "5 min",
+        image: "https://images.unsplash.com/photo-1607619056574-7b8d3ee536b2?w=1200&q=80",
+        author: "Dr. Nadira Larasati",
+        content: `Every parent worries about their child catching yet another cold. While supplements line pharmacy shelves with bold immunity claims, the evidence points to simpler, more sustainable strategies.\n\n## Sleep is the foundation\n\nChildren aged 3–5 need 10–13 hours of sleep; ages 6–12 need 9–12 hours. Sleep deprivation directly suppresses immune function. Establish a consistent bedtime routine — this is the single most impactful change you can make.\n\n## Nutrition over supplements\n\nA varied diet rich in fruits, vegetables, whole grains, and lean protein provides everything a healthy child's immune system needs. Key nutrients include:\n\n- **Vitamin C**: Citrus, strawberries, bell peppers\n- **Zinc**: Lean meats, legumes, seeds\n- **Vitamin D**: Sunlight exposure, fortified foods, oily fish\n- **Probiotics**: Yogurt, kefir, tempeh\n\n## Outdoor play matters\n\nRegular physical activity — ideally 60 minutes daily — boosts immune cell circulation. Outdoor play adds the benefit of sunlight for vitamin D synthesis and exposure to diverse microorganisms that train the immune system.\n\n## Vaccinations\n\nStaying up to date with the recommended vaccination schedule remains the single most effective immune intervention available. Talk to your pediatrician if you have questions about timing or catch-up schedules.\n\n## When to see a doctor\n\nFrequent infections (more than 8 ear infections per year, recurrent pneumonia, or infections requiring IV antibiotics) may warrant an immune evaluation.`
+      },
+      {
+        slug: "mindful-mornings",
+        title: "Mindful mornings: a 10-minute routine that lowers stress",
+        excerpt: "A psychologist-designed micro-ritual that fits before your first coffee.",
+        category: "Mental Health",
+        date: "May 04, 2026",
+        readTime: "4 min",
+        image: "https://images.unsplash.com/photo-1545205597-3d9d02c29597?w=1200&q=80",
+        author: "Dr. Larissa Damayanti",
+        content: `The way you start your morning sets the neurochemical tone for the entire day. Research shows that even 10 minutes of intentional morning practice reduces cortisol levels, improves focus, and enhances emotional regulation.\n\n## The 10-minute framework\n\n### Minutes 1–3: Body scan breathing\n\nSit comfortably. Close your eyes. Take three slow breaths, then scan from the crown of your head to your toes, noticing sensations without judgment. This activates the parasympathetic nervous system.\n\n### Minutes 4–6: Gratitude journaling\n\nWrite three specific things you're grateful for. Be concrete: "The warm sunlight through my window" rather than "my family." Specificity activates stronger positive neural pathways.\n\n### Minutes 7–9: Intention setting\n\nChoose one word or phrase for the day. Not a to-do list item, but a quality you want to embody: "patience," "curiosity," "presence." Research shows that intention priming affects behaviour throughout the day.\n\n### Minute 10: Mindful sipping\n\nPrepare your morning drink — coffee, tea, warm water — and drink the first few sips with full attention. Notice temperature, flavour, sensation. This bridges your practice into everyday activity.\n\n## Why it works\n\nThis sequence targets three systems: the body (breathing), the mind (journaling), and behaviour (intention). Together, they create a buffer against the stress response that typically activates the moment we reach for our phones.\n\n## Getting started\n\nStart with just the breathing portion if 10 minutes feels like too much. Consistency matters more than duration.`
+      },
+      {
+        slug: "smile-confidence",
+        title: "The new science of confident smiles",
+        excerpt: "What cosmetic dentistry can — and shouldn't — try to fix.",
+        category: "Dental",
+        date: "Apr 27, 2026",
+        readTime: "7 min",
+        image: "https://images.unsplash.com/photo-1606811971618-4486d14f3f99?w=1200&q=80",
+        author: "Dr. Salsa Pradipta",
+        content: `Cosmetic dentistry has advanced dramatically, but not every smile needs to look like a Hollywood veneer set. The best outcomes balance aesthetics with natural harmony.\n\n## Understanding your smile\n\nYour smile involves more than teeth. Lip line, gum display, facial symmetry, and tooth proportions all contribute to how your smile is perceived. A good cosmetic dentist evaluates all of these.\n\n## Popular procedures\n\n### Teeth whitening\nProfessional whitening can brighten teeth by 2–8 shades in a single session. It's safe, effective, and the most requested cosmetic dental procedure worldwide.\n\n### Porcelain veneers\nThin shells bonded to the front of teeth can correct colour, shape, and minor alignment issues. Modern veneers are ultra-thin (0.3mm) and require minimal tooth preparation.\n\n### Clear aligners\nInvisalign-style aligners can correct mild to moderate crowding and spacing in 6–18 months without traditional braces.\n\n### Gum contouring\nExcessive gum display ("gummy smile") can be corrected with laser gum reshaping — a quick, minimally invasive procedure.\n\n## What to think twice about\n\n- **Over-whitening**: Teeth that are too white look artificial and can cause sensitivity\n- **Unnecessary veneers**: Healthy teeth should be preserved when possible\n- **Instagram-driven expectations**: Social media filters create unrealistic standards\n- **Instagram-driven expectations**: Social media filters create unrealistic standards\n\n## Our philosophy\n\nAt ZenithCare Prime Dental, we believe in enhancement, not transformation. Your smile should look like the best version of *you*.`
+      },
+      {
+        slug: "screen-eyes",
+        title: "Screen time and your eyes: a doctor's honest guide",
+        excerpt: "The 20-20-20 rule, blue light myths, and what actually helps.",
+        category: "Ophthalmology",
+        date: "Apr 18, 2026",
+        readTime: "5 min",
+        image: "https://images.unsplash.com/photo-1551884170-09fb70a3a2ed?w=1200&q=80",
+        author: "Dr. Yusuf Akmal",
+        content: `We spend an average of 7+ hours daily looking at screens. While this won't make you blind, it does cause real, treatable discomfort — and some preventable long-term effects.\n\n## Digital eye strain is real\n\nSymptoms include dry eyes, headaches, blurred vision, and neck pain. The cause isn't radiation — it's reduced blinking (we blink 66% less while staring at screens) and sustained near-focus.\n\n## The 20-20-20 rule\n\nEvery 20 minutes, look at something 20 feet away for 20 seconds. This relaxes the ciliary muscle and encourages blinking. It's simple, free, and evidence-backed.\n\n## Blue light: separating fact from fiction\n\n### The myth\nBlue light from screens causes permanent eye damage and macular degeneration.\n\n### The reality\nScreens emit far less blue light than sunlight. There's no strong evidence linking screen blue light to retinal damage. However, blue light exposure before bed *does* suppress melatonin and disrupt sleep.\n\n### The recommendation\n- Blue light glasses: optional for comfort, not medically necessary\n- Night mode on devices: helpful for sleep, not for eye health\n- Sunglasses outdoors: far more important than blue light filters\n\n## What actually protects your eyes\n\n1. **Regular eye exams** — annually if you're over 40 or wear corrective lenses\n2. **Proper lighting** — match screen brightness to ambient light\n3. **Ergonomic positioning** — screen at arm's length, slightly below eye level\n4. **Artificial tears** — preservative-free drops for dry eye relief\n5. **Outdoor time** — natural light exposure reduces myopia progression in children`
+      },
+      {
+        slug: "back-pain-desk",
+        title: "Back pain from desk work? Start with these 4 moves",
+        excerpt: "Orthopedic-approved exercises you can do during a coffee break.",
+        category: "Orthopedics",
+        date: "Apr 09, 2026",
+        readTime: "5 min",
+        image: "https://images.unsplash.com/photo-1518611012118-696072aa579a?w=1200&q=80",
+        author: "Dr. Marco Tanu",
+        content: `Prolonged sitting is the new smoking for your spine. But you don't need a gym membership or an hour of yoga to fight back. These four moves take 5 minutes and can be done at your desk.\n\n## Why desk work hurts\n\nSitting for 8+ hours compresses spinal discs, tightens hip flexors, weakens glutes, and rounds the upper back. Over time, this creates a predictable pattern of pain: lower back, between the shoulder blades, and neck.\n\n## The 4-move reset\n\n### 1. Cat-cow stretch (60 seconds)\nStand behind your chair, hands on the backrest. Alternate between arching your back (cow) and rounding it (cat). This mobilises the entire spine.\n\n### 2. Hip flexor stretch (60 seconds per side)\nStep one foot forward into a lunge, keeping your back knee straight. Push your hips forward until you feel a stretch in the front of your back thigh. Tight hip flexors are the #1 contributor to desk-related back pain.\n\n### 3. Thoracic rotation (60 seconds per side)\nSit sideways on your chair. Hold the backrest with both hands and gently rotate your upper body toward it. Hold for 5 breaths, then switch sides.\n\n### 4. Glute bridges (60 seconds)\nLie on the floor (or use a yoga mat). Knees bent, feet flat. Lift your hips toward the ceiling, squeeze your glutes at the top, and lower slowly. This reactivates the muscles that sitting shuts off.\n\n## Prevention checklist\n\n- Stand or walk for 5 minutes every hour\n- Set your monitor at eye level\n- Use a chair with lumbar support\n- Consider a standing desk for part of the day\n- Strengthen your core 2–3 times per week\n\n## When to see a specialist\n\nIf pain persists beyond 2 weeks, radiates down your leg, or is accompanied by numbness or tingling, book an appointment with our orthopedic team.`
+      }
+    ];
+
+    function renderContent(content) {
+      const lines = content.split('\n');
+      let html = '';
+      let listItems = [];
+
+      function flushList() {
+        if (listItems.length > 0) {
+          html += `<ul class="space-y-2 pl-1 mb-6 mt-4">`;
+          listItems.forEach(item => {
+            const parsedItem = item.replace(/\*\*(.*?)\*\*/g, '<strong class="text-foreground font-semibold">$1</strong>');
+            html += `<li class="flex gap-2 text-foreground/80 leading-relaxed">
+              <span class="text-primary mt-1.5 shrink-0">•</span>
+              <span>${parsedItem}</span>
+            </li>`;
+          });
+          html += `</ul>`;
+          listItems = [];
+        }
+      }
+
+      for (let i = 0; i < lines.length; i++) {
+        const line = lines[i];
+
+        if (line.startsWith('### ')) {
+          flushList();
+          html += `<h3 class="font-display text-xl mt-8 mb-3">${line.slice(4)}</h3>`;
+        } else if (line.startsWith('## ')) {
+          flushList();
+          html += `<h2 class="font-display text-2xl mt-10 mb-4">${line.slice(3)}</h2>`;
+        } else if (line.startsWith('- ')) {
+          listItems.push(line.slice(2));
+        } else if (/^\d+\.\s/.test(line)) {
+          const text = line.replace(/^\d+\.\s/, '');
+          listItems.push(text);
+        } else if (line.trim() === '') {
+          flushList();
+        } else {
+          flushList();
+          const parsedLine = line
+            .replace(/\*\*(.*?)\*\*/g, '<strong class="text-foreground font-semibold">$1</strong>')
+            .replace(/\*(.*?)\*/g, '<em>$1</em>');
+          html += `<p class="text-foreground/80 leading-relaxed mb-4">${parsedLine}</p>`;
+        }
+      }
+      flushList();
+      return html;
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    const slug = params.get('slug') || 'heart-health-30s';
+    const post = posts.find(p => p.slug === slug) || posts[0];
+
+    document.title = post.title + ' — ZenithCare Prime Blog';
+    document.getElementById('post-category').textContent = post.category;
+    document.getElementById('post-title').textContent = post.title;
+    document.getElementById('post-author').textContent = post.author;
+    document.getElementById('post-date').textContent = post.date;
+    document.getElementById('post-readtime').textContent = post.readTime;
+    
+    const postImage = document.getElementById('post-image');
+    postImage.src = post.image;
+    postImage.alt = post.title;
+
+    document.getElementById('post-body').innerHTML = renderContent(post.content);
+
+    // Render related articles
+    const related = posts.filter(p => p.slug !== post.slug && p.category === post.category).slice(0, 2);
+    const otherPosts = related.length > 0 ? related : posts.filter(p => p.slug !== post.slug).slice(0, 2);
+
+    const relatedGrid = document.getElementById('related-grid');
+    if (otherPosts.length > 0) {
+      relatedGrid.innerHTML = otherPosts.map(p => `
+        <a href="blog-detail.html?slug=${p.slug}" class="group rounded-3xl bg-card border overflow-hidden soft-shadow hover:-translate-y-1 transition-all duration-300">
+          <div class="aspect-[16/10] overflow-hidden">
+            <img src="${p.image}" alt="${p.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+          </div>
+          <div class="p-6">
+            <span class="inline-flex items-center border px-2.5 py-0.5 text-xs font-semibold rounded-full bg-mint text-primary border-0">${p.category}</span>
+            <h3 class="mt-3 font-display text-xl leading-snug group-hover:text-primary transition-colors">${p.title}</h3>
+            <span class="mt-3 inline-flex items-center gap-1 text-sm font-medium text-primary">
+              Read article <i data-lucide="chevron-right" class="w-4 h-4"></i>
+            </span>
+          </div>
+        </a>
+      `).join('');
+    } else {
+      document.getElementById('related-section').style.display = 'none';
+    }
+
+    if (typeof lucide !== 'undefined') lucide.createIcons();
+  </script>
+</body>
+</html>

@@ -1,4 +1,4 @@
-# MediCare Prime Clinic
+# ZenithCare Prime Clinic
 
 A modern, luxury medical clinic website built with React, TanStack Start, and Tailwind CSS. Designed with a "Warm Clinical Luxury" aesthetic that balances clinical professionalism with approachable warmth.
 
@@ -6,7 +6,7 @@ A modern, luxury medical clinic website built with React, TanStack Start, and Ta
 
 ## Overview
 
-MediCare Prime is a full-featured clinic website providing patients with service discovery, doctor profiles, online appointment booking, health articles, and contact information. The design language uses deep teal, warm amber, and soft mint tones to create an atmosphere of trust, cleanliness, and comfort.
+ZenithCare Prime is a full-featured clinic website providing patients with service discovery, doctor profiles, online appointment booking, health articles, and contact information. The design language uses deep teal, warm amber, and soft mint tones to create an atmosphere of trust, cleanliness, and comfort.
 
 ---
 
@@ -35,6 +35,9 @@ MediCare Prime is a full-featured clinic website providing patients with service
 - **Testimonial Carousel** — Patient reviews with star ratings
 - **FAQ Accordion** — Expandable question/answer sections
 - **Blog Grid** — Category-filtered article cards with images and read time
+- **Dark Mode Switch** — Integrated in navbar to toggle theme instantly (stored in localStorage)
+- **Patient Login Modal** — Interactive portal login dialog with password view toggle and toast notifications
+- **WhatsApp Chat Button** — Global floating customer support widget with status ping animation
 
 ---
 
@@ -186,11 +189,11 @@ sonner                    # Toast notifications
 
 - This is a **frontend-only build** — all data is static/mock. No backend API or database is connected.
 - The booking form collects patient details client-side but does not persist or submit them anywhere.
-- Dark mode CSS variables are defined but no toggle is currently implemented.
+- Dark mode is fully implemented with a toggle in the navbar.
 - Images use Unsplash URLs; replace with actual clinic photography for production.
 
 ---
 
 ## License
 
-Private — MediCare Prime Clinic project.
+Private — ZenithCare Prime Clinic project.

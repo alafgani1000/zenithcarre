@@ -14,7 +14,7 @@ export function Footer() {
                 <HeartPulse className="w-5 h-5" />
               </span>
               <div className="flex flex-col leading-none">
-                <span className="font-display text-lg">MediCare</span>
+                <span className="font-display text-lg">ZenithCare</span>
                 <span className="text-[10px] tracking-[0.2em] text-muted-foreground uppercase">
                   Prime Clinic
                 </span>
@@ -34,7 +34,7 @@ export function Footer() {
               </p>
               <p className="flex items-center gap-2 text-foreground/80">
                 <Mail className="w-4 h-4 text-primary" />
-                care@medicareprime.com
+                care@zenithcareprime.com
               </p>
             </div>
           </div>
@@ -85,7 +85,7 @@ export function Footer() {
         </div>
 
         <div className="mt-12 pt-6 border-t flex flex-col sm:flex-row justify-between gap-4 text-xs text-muted-foreground">
-          <p>© {new Date().getFullYear()} MediCare Prime Clinic. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} ZenithCare Prime Clinic. All rights reserved.</p>
           <div className="flex gap-5">
             <a href="#" className="hover:text-foreground">Privacy</a>
             <a href="#" className="hover:text-foreground">Terms</a>

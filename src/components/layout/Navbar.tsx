@@ -1,8 +1,10 @@
 import { useEffect, useState } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
-import { Menu, X, HeartPulse, Calendar } from "lucide-react";
+import { Menu, X, HeartPulse, Calendar, Sun, Moon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { useTheme } from "@/hooks/use-theme";
+import { LoginModal } from "./LoginModal";
 
 const links = [
   { to: "/", label: "Home" },
@@ -17,6 +19,8 @@ export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const { location } = useRouterState();
+  const { resolved, setTheme } = useTheme();
+  const [isLoginOpen, setIsLoginOpen] = useState(false);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -39,7 +43,7 @@ export function Navbar() {
       <div
         className={cn(
           "mx-auto max-w-7xl px-4 sm:px-6 transition-all",
-          scrolled && "glass rounded-2xl mx-3 sm:mx-6 soft-shadow"
+          scrolled && "glass rounded-2xl w-[calc(100%-1.5rem)] sm:w-[calc(100%-3rem)] soft-shadow"
         )}
       >
         <nav className="flex items-center justify-between h-16">
@@ -49,7 +53,7 @@ export function Navbar() {
               <span className="absolute -bottom-1 -right-1 w-3 h-3 rounded-full bg-amber border-2 border-background" />
             </span>
             <span className="flex flex-col leading-none">
-              <span className="font-display text-lg text-foreground">MediCare</span>
+              <span className="font-display text-lg text-foreground">ZenithCare</span>
               <span className="text-[10px] tracking-[0.2em] text-muted-foreground uppercase">
                 Prime Clinic
               </span>
@@ -84,8 +88,15 @@ export function Navbar() {
           </ul>
 
           <div className="hidden md:flex items-center gap-2">
-            <Button asChild variant="ghost" className="rounded-full">
-              <Link to="/contact">Patient Login</Link>
+            <button
+              onClick={() => setTheme(resolved === "dark" ? "light" : "dark")}
+              aria-label="Toggle dark mode"
+              className="p-2 rounded-full hover:bg-muted transition-colors"
+            >
+              {resolved === "dark" ? <Sun className="w-4.5 h-4.5" /> : <Moon className="w-4.5 h-4.5" />}
+            </button>
+            <Button onClick={() => setIsLoginOpen(true)} variant="ghost" className="rounded-full">
+              Patient Login
             </Button>
             <Button asChild className="rounded-full">
               <Link to="/booking">
@@ -124,8 +135,15 @@ export function Navbar() {
             </li>
           ))}
           <li className="pt-2 border-t mt-2 flex flex-col gap-2">
-            <Button asChild variant="outline" className="rounded-full w-full">
-              <Link to="/contact">Patient Login</Link>
+            <button
+              onClick={() => setTheme(resolved === "dark" ? "light" : "dark")}
+              className="flex items-center gap-2 px-4 py-3 rounded-xl text-foreground/80 hover:bg-muted font-medium"
+            >
+              {resolved === "dark" ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+              {resolved === "dark" ? "Light Mode" : "Dark Mode"}
+            </button>
+            <Button onClick={() => { setIsLoginOpen(true); setOpen(false); }} variant="outline" className="rounded-full w-full">
+              Patient Login
             </Button>
             <Button asChild className="rounded-full w-full">
               <Link to="/booking">Book Appointment</Link>
@@ -133,6 +151,7 @@ export function Navbar() {
           </li>
         </ul>
       </div>
+      <LoginModal isOpen={isLoginOpen} onClose={() => setIsLoginOpen(false)} />
     </header>
   );
 }

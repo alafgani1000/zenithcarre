@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  {{> head }}
+  <title>Health Tips &amp; Blog — ZenithCare Prime Clinic</title>
+  <meta name="description" content="Practical, evidence-based articles from our specialists to help you live well." />
+</head>
+<body class="min-h-screen bg-background font-sans text-foreground antialiased selection:bg-primary/20 selection:text-primary">
+
+  {{> navbar }}
+
+  <main class="pt-20">
+    <!-- HERO -->
+    <section class="relative overflow-hidden">
+      <div class="mesh-hero absolute inset-0 -z-10 opacity-70"></div>
+      <div class="mx-auto max-w-7xl px-6 py-16 lg:py-20 text-center">
+        <p class="text-sm uppercase tracking-[0.25em] text-primary font-medium">Health Tips</p>
+        <h1 class="mt-4 font-display text-4xl sm:text-5xl lg:text-6xl leading-tight">Insight from our specialists</h1>
+        <p class="mt-5 text-lg text-foreground/70 max-w-2xl mx-auto">Practical, evidence-based articles to help you live well.</p>
+      </div>
+    </section>
+
+    <!-- CONTENT -->
+    <section class="py-12">
+      <div class="mx-auto max-w-7xl px-6 grid lg:grid-cols-12 gap-10">
+        <!-- Posts List -->
+        <div class="lg:col-span-8">
+          <div class="grid sm:grid-cols-2 gap-6" id="blog-grid">
+            
+            <!-- Post 1 -->
+            <a href="blog-detail.html?slug=heart-health-30s" class="blog-card group rounded-3xl bg-card border overflow-hidden soft-shadow hover:-translate-y-1 transition-all duration-300 flex flex-col" data-title="heart health checks you should not skip in your 30s" data-category="Cardiology">
+              <div class="aspect-[16/10] overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1505751172876-fa1923c5c528?w=1200&q=80" alt="Heart health checks you should not skip in your 30s" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+              </div>
+              <div class="p-6 flex flex-col flex-1">
+                <div class="flex items-center justify-between text-xs mb-4">
+                  <span class="inline-flex items-center border px-2.5 py-0.5 font-semibold rounded-full bg-mint text-primary border-0">Cardiology</span>
+                  <span class="text-muted-foreground">May 18, 2026 · 6 min read</span>
+                </div>
+                <h3 class="font-display text-xl leading-snug group-hover:text-primary transition-colors">Heart health checks you should not skip in your 30s</h3>
+                <p class="mt-2 text-sm text-muted-foreground flex-1">Five simple screenings that quietly protect decades of life ahead.</p>
+                <span class="mt-4 inline-flex items-center gap-1 text-sm font-medium text-primary">
+                  Read article <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </span>
+              </div>
+            </a>
+
+            <!-- Post 2 -->
+            <a href="blog-detail.html?slug=kids-immunity" class="blog-card group rounded-3xl bg-card border overflow-hidden soft-shadow hover:-translate-y-1 transition-all duration-300 flex flex-col" data-title="building kids' immunity through the seasons" data-category="Pediatrics">
+              <div class="aspect-[16/10] overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1607619056574-7b8d3ee536b2?w=1200&q=80" alt="Building kids' immunity through the seasons" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+              </div>
+              <div class="p-6 flex flex-col flex-1">
+                <div class="flex items-center justify-between text-xs mb-4">
+                  <span class="inline-flex items-center border px-2.5 py-0.5 font-semibold rounded-full bg-mint text-primary border-0">Pediatrics</span>
+                  <span class="text-muted-foreground">May 12, 2026 · 5 min read</span>
+                </div>
+                <h3 class="font-display text-xl leading-snug group-hover:text-primary transition-colors">Building kids' immunity through the seasons</h3>
+                <p class="mt-2 text-sm text-muted-foreground flex-1">What pediatricians actually recommend — beyond the vitamin aisle.</p>
+                <span class="mt-4 inline-flex items-center gap-1 text-sm font-medium text-primary">
+                  Read article <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </span>
+              </div>
+            </a>
+
+            <!-- Post 3 -->
+            <a href="blog-detail.html?slug=mindful-mornings" class="blog-card group rounded-3xl bg-card border overflow-hidden soft-shadow hover:-translate-y-1 transition-all duration-300 flex flex-col" data-title="mindful mornings: a 10-minute routine that lowers stress" data-category="Mental Health">
+              <div class="aspect-[16/10] overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1545205597-3d9d02c29597?w=1200&q=80" alt="Mindful mornings" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+              </div>
+              <div class="p-6 flex flex-col flex-1">
+                <div class="flex items-center justify-between text-xs mb-4">
+                  <span class="inline-flex items-center border px-2.5 py-0.5 font-semibold rounded-full bg-mint text-primary border-0">Mental Health</span>
+                  <span class="text-muted-foreground">May 04, 2026 · 4 min read</span>
+                </div>
+                <h3 class="font-display text-xl leading-snug group-hover:text-primary transition-colors">Mindful mornings: a 10-minute routine that lowers stress</h3>
+                <p class="mt-2 text-sm text-muted-foreground flex-1">A psychologist-designed micro-ritual that fits before your first coffee.</p>
+                <span class="mt-4 inline-flex items-center gap-1 text-sm font-medium text-primary">
+                  Read article <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </span>
+              </div>
+            </a>
+
+            <!-- Post 4 -->
+            <a href="blog-detail.html?slug=smile-confidence" class="blog-card group rounded-3xl bg-card border overflow-hidden soft-shadow hover:-translate-y-1 transition-all duration-300 flex flex-col" data-title="the new science of confident smiles" data-category="Dental">
+              <div class="aspect-[16/10] overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1606811971618-4486d14f3f99?w=1200&q=80" alt="The new science of confident smiles" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+              </div>
+              <div class="p-6 flex flex-col flex-1">
+                <div class="flex items-center justify-between text-xs mb-4">
+                  <span class="inline-flex items-center border px-2.5 py-0.5 font-semibold rounded-full bg-mint text-primary border-0">Dental</span>
+                  <span class="text-muted-foreground">Apr 27, 2026 · 7 min read</span>
+                </div>
+                <h3 class="font-display text-xl leading-snug group-hover:text-primary transition-colors">The new science of confident smiles</h3>
+                <p class="mt-2 text-sm text-muted-foreground flex-1">What cosmetic dentistry can — and shouldn't — try to fix.</p>
+                <span class="mt-4 inline-flex items-center gap-1 text-sm font-medium text-primary">
+                  Read article <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </span>
+              </div>
+            </a>
+
+            <!-- Post 5 -->
+            <a href="blog-detail.html?slug=screen-eyes" class="blog-card group rounded-3xl bg-card border overflow-hidden soft-shadow hover:-translate-y-1 transition-all duration-300 flex flex-col" data-title="screen time and your eyes: a doctor's honest guide" data-category="Ophthalmology">
+              <div class="aspect-[16/10] overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1551884170-09fb70a3a2ed?w=1200&q=80" alt="Screen time and your eyes" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+              </div>
+              <div class="p-6 flex flex-col flex-1">
+                <div class="flex items-center justify-between text-xs mb-4">
+                  <span class="inline-flex items-center border px-2.5 py-0.5 font-semibold rounded-full bg-mint text-primary border-0">Ophthalmology</span>
+                  <span class="text-muted-foreground">Apr 18, 2026 · 5 min read</span>
+                </div>
+                <h3 class="font-display text-xl leading-snug group-hover:text-primary transition-colors">Screen time and your eyes: a doctor's honest guide</h3>
+                <p class="mt-2 text-sm text-muted-foreground flex-1">The 20-20-20 rule, blue light myths, and what actually helps.</p>
+                <span class="mt-4 inline-flex items-center gap-1 text-sm font-medium text-primary">
+                  Read article <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </span>
+              </div>
+            </a>
+
+            <!-- Post 6 -->
+            <a href="blog-detail.html?slug=back-pain-desk" class="blog-card group rounded-3xl bg-card border overflow-hidden soft-shadow hover:-translate-y-1 transition-all duration-300 flex flex-col" data-title="back pain from desk work? start with these 4 moves" data-category="Orthopedics">
+              <div class="aspect-[16/10] overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?w=1200&q=80" alt="Back pain from desk work" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+              </div>
+              <div class="p-6 flex flex-col flex-1">
+                <div class="flex items-center justify-between text-xs mb-4">
+                  <span class="inline-flex items-center border px-2.5 py-0.5 font-semibold rounded-full bg-mint text-primary border-0">Orthopedics</span>
+                  <span class="text-muted-foreground">Apr 09, 2026 · 5 min read</span>
+                </div>
+                <h3 class="font-display text-xl leading-snug group-hover:text-primary transition-colors">Back pain from desk work? Start with these 4 moves</h3>
+                <p class="mt-2 text-sm text-muted-foreground flex-1">Orthopedic-approved exercises you can do during a coffee break.</p>
+                <span class="mt-4 inline-flex items-center gap-1 text-sm font-medium text-primary">
+                  Read article <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </span>
+              </div>
+            </a>
+
+          </div>
+        </div>
+
+        <!-- Sidebar -->
+        <aside class="lg:col-span-4 space-y-6">
+          <div class="rounded-3xl border bg-card p-6 soft-shadow">
+            <h3 class="font-display text-lg">Search articles</h3>
+            <div class="relative mt-3">
+              <i data-lucide="search" class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground"></i>
+              <input id="blog-search" type="text" placeholder="Search..." oninput="filterPosts()" class="flex h-10 w-full border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 pl-10 rounded-full" />
+            </div>
+          </div>
+
+          <div class="rounded-3xl border bg-card p-6 soft-shadow">
+            <h3 class="font-display text-lg">Categories</h3>
+            <ul class="mt-3 space-y-2">
+              <li>
+                <button onclick="setCategory('Cardiology')" class="text-sm text-foreground/80 hover:text-primary transition-colors">· Cardiology</button>
+              </li>
+              <li>
+                <button onclick="setCategory('Pediatrics')" class="text-sm text-foreground/80 hover:text-primary transition-colors">· Pediatrics</button>
+              </li>
+              <li>
+                <button onclick="setCategory('Mental Health')" class="text-sm text-foreground/80 hover:text-primary transition-colors">· Mental Health</button>
+              </li>
+              <li>
+                <button onclick="setCategory('Dental')" class="text-sm text-foreground/80 hover:text-primary transition-colors">· Dental</button>
+              </li>
+              <li>
+                <button onclick="setCategory('Ophthalmology')" class="text-sm text-foreground/80 hover:text-primary transition-colors">· Ophthalmology</button>
+              </li>
+              <li>
+                <button onclick="setCategory('Orthopedics')" class="text-sm text-foreground/80 hover:text-primary transition-colors">· Orthopedics</button>
+              </li>
+            </ul>
+          </div>
+
+          <div class="rounded-3xl bg-primary text-primary-foreground p-6 soft-shadow">
+            <h3 class="font-display text-lg">Most read</h3>
+            <ul class="mt-3 space-y-3 text-sm">
+              <li class="border-b border-white/10 pb-3 last:border-0">
+                <a href="blog-detail.html?slug=heart-health-30s" class="block hover:opacity-90">
+                  <p class="font-medium leading-snug">Heart health checks you should not skip in your 30s</p>
+                  <p class="text-xs text-primary-foreground/70 mt-1">Cardiology · 6 min</p>
+                </a>
+              </li>
+              <li class="border-b border-white/10 pb-3 last:border-0">
+                <a href="blog-detail.html?slug=kids-immunity" class="block hover:opacity-90">
+                  <p class="font-medium leading-snug">Building kids' immunity through the seasons</p>
+                  <p class="text-xs text-primary-foreground/70 mt-1">Pediatrics · 5 min</p>
+                </a>
+              </li>
+              <li class="pb-3 border-0 last:border-0">
+                <a href="blog-detail.html?slug=mindful-mornings" class="block hover:opacity-90">
+                  <p class="font-medium leading-snug">Mindful mornings: a 10-minute routine that lowers stress</p>
+                  <p class="text-xs text-primary-foreground/70 mt-1">Mental Health · 4 min</p>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  {{> footer }}
+
+  <script>
+    function setCategory(category) {
+      const searchInput = document.getElementById('blog-search');
+      searchInput.value = category;
+      filterPosts();
+    }
+
+    function filterPosts() {
+      const q = document.getElementById('blog-search').value.toLowerCase().trim();
+      const cards = document.querySelectorAll('.blog-card');
+      
+      cards.forEach(card => {
+        const title = card.dataset.title.toLowerCase();
+        const category = card.dataset.category.toLowerCase();
+        
+        const matches = !q || title.includes(q) || category.includes(q);
+        card.style.display = matches ? '' : 'none';
+      });
+    }
+  </script>
+</body>
+</html>

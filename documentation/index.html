@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Documentation — ZenithCare Prime Clinic Theme</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'DM Sans', sans-serif;
+    }
+    h1, h2, h3, h4 {
+      font-family: 'Playfair Display', serif;
+    }
+    code, pre {
+      font-family: 'JetBrains Mono', monospace;
+    }
+  </style>
+</head>
+<body class="bg-[#FAFBF9] text-[#1C2B36] antialiased">
+
+  <div class="flex min-h-screen">
+    <!-- Sidebar -->
+    <aside class="hidden lg:block w-80 bg-white border-r border-[#E8F4F0] p-8 sticky top-0 h-screen overflow-y-auto shrink-0">
+      <div class="flex items-center gap-2 mb-8">
+        <span class="grid place-items-center w-8 h-8 rounded-lg bg-[#1A6B5A] text-white">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="w-4 h-4"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+        </span>
+        <div class="flex flex-col leading-none">
+          <span class="font-bold text-sm">ZenithCare Prime</span>
+          <span class="text-[9px] tracking-widest text-[#1A6B5A] uppercase font-bold">Documentation</span>
+        </div>
+      </div>
+      
+      <nav class="space-y-6 text-sm">
+        <div>
+          <h4 class="text-xs uppercase tracking-wider text-gray-400 font-semibold mb-3">Getting Started</h4>
+          <ul class="space-y-2 font-medium">
+            <li><a href="#intro" class="block text-[#1A6B5A] hover:text-[#1A6B5A]">Introduction</a></li>
+            <li><a href="#design" class="block text-gray-600 hover:text-[#1A6B5A]">Design System</a></li>
+            <li><a href="#packages" class="block text-gray-600 hover:text-[#1A6B5A]">Key Packages</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-xs uppercase tracking-wider text-gray-400 font-semibold mb-3">React version (TanStack)</h4>
+          <ul class="space-y-2 font-medium">
+            <li><a href="#react-install" class="block text-gray-600 hover:text-[#1A6B5A]">Installation</a></li>
+            <li><a href="#react-structure" class="block text-gray-600 hover:text-[#1A6B5A]">Structure</a></li>
+            <li><a href="#react-scripts" class="block text-gray-600 hover:text-[#1A6B5A]">Scripts</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-xs uppercase tracking-wider text-gray-400 font-semibold mb-3">HTML Version (Vite)</h4>
+          <ul class="space-y-2 font-medium">
+            <li><a href="#html-install" class="block text-gray-600 hover:text-[#1A6B5A]">Installation</a></li>
+            <li><a href="#html-structure" class="block text-gray-600 hover:text-[#1A6B5A]">Structure</a></li>
+            <li><a href="#html-scripts" class="block text-gray-600 hover:text-[#1A6B5A]">Scripts</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-xs uppercase tracking-wider text-gray-400 font-semibold mb-3">Customization</h4>
+          <ul class="space-y-2 font-medium">
+            <li><a href="#cust-colors" class="block text-gray-600 hover:text-[#1A6B5A]">Colors & Dark Mode</a></li>
+            <li><a href="#cust-data" class="block text-gray-600 hover:text-[#1A6B5A]">Updating Mock Data</a></li>
+            <li><a href="#cust-images" class="block text-gray-600 hover:text-[#1A6B5A]">Image Settings</a></li>
+          </ul>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- Content -->
+    <main class="flex-1 max-w-4xl px-6 py-12 lg:py-16 lg:px-12 overflow-x-hidden">
+      <!-- Intro Section -->
+      <section id="intro" class="mb-16 scroll-mt-16">
+        <h1 class="text-4xl lg:text-5xl font-black text-[#1C2B36] mb-4">ZenithCare Prime Clinic Theme</h1>
+        <p class="text-lg text-gray-600 leading-relaxed mb-6">
+          Thank you for purchasing **ZenithCare Prime**! This guide will walk you through setting up and customizing either the **React JS version** (using TanStack Start + SSR) or the **Pure HTML template version** (using Vite + Tailwind v4).
+        </p>
+        <div class="bg-[#E8F4F0] border-l-4 border-[#1A6B5A] p-4 rounded-r-2xl">
+          <p class="text-sm text-[#1A6B5A] font-semibold">Note for Developers:</p>
+          <p class="text-xs text-gray-700 mt-1">
+            This package is a frontend template containing client-side validation, routing, dynamic pages rendering, and state workflows. A custom mock database is integrated. To connect it to your database, you can replace the mocks with server functions or API requests.
+          </p>
+        </div>
+      </section>
+
+      <!-- Design System -->
+      <section id="design" class="mb-16 scroll-mt-16 border-t border-gray-200 pt-12">
+        <h2 class="text-3xl font-bold mb-6">Design System</h2>
+        <p class="text-sm text-gray-600 mb-6 leading-relaxed">
+          ZenithCare Prime balances medical trust and approachable warmth under a premium "Warm Clinical Luxury" design language.
+        </p>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-8">
+          <div class="bg-[#1A6B5A] p-4 rounded-2xl text-white">
+            <p class="text-xs opacity-80 uppercase tracking-wider font-bold">Primary Teal</p>
+            <p class="text-lg font-mono font-bold mt-2">#1A6B5A</p>
+          </div>
+          <div class="bg-[#F4A826] p-4 rounded-2xl text-white">
+            <p class="text-xs opacity-80 uppercase tracking-wider font-bold">Amber</p>
+            <p class="text-lg font-mono font-bold mt-2">#F4A826</p>
+          </div>
+          <div class="bg-[#E8F4F0] p-4 rounded-2xl text-[#1A6B5A]">
+            <p class="text-xs opacity-80 uppercase tracking-wider font-bold">Mint Background</p>
+            <p class="text-lg font-mono font-bold mt-2">#E8F4F0</p>
+          </div>
+          <div class="bg-[#1C2B36] p-4 rounded-2xl text-white">
+            <p class="text-xs opacity-80 uppercase tracking-wider font-bold">Navy Headings</p>
+            <p class="text-lg font-mono font-bold mt-2">#1C2B36</p>
+          </div>
+        </div>
+        <ul class="space-y-2 text-sm text-gray-700">
+          <li><strong>Display Typography:</strong> Playfair Display (Serif, elegante)</li>
+          <li><strong>Body Typography:</strong> DM Sans (Sans-serif, clean UI)</li>
+          <li><strong>Code/Numbers:</strong> JetBrains Mono</li>
+        </ul>
+      </section>
+
+      <!-- Packages -->
+      <section id="packages" class="mb-16 scroll-mt-16 border-t border-gray-200 pt-12">
+        <h2 class="text-3xl font-bold mb-6">Key Included Features</h2>
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div class="border border-gray-200 bg-white p-5 rounded-2xl">
+            <h3 class="font-bold text-lg mb-2">Global Dark Mode</h3>
+            <p class="text-xs text-gray-600 leading-relaxed">
+              Fully customized dark themes. Switch easily via the toggle button in the navbar (HTML & React versions).
+            </p>
+          </div>
+          <div class="border border-gray-200 bg-white p-5 rounded-2xl">
+            <h3 class="font-bold text-lg mb-2">5-Step Booking Wizard</h3>
+            <p class="text-xs text-gray-600 leading-relaxed">
+              Step-by-step appointment scheduling (Service Selection → Day/Time Slot Picker → Patient Information → Confirmation → Success Badge).
+            </p>
+          </div>
+          <div class="border border-gray-200 bg-white p-5 rounded-2xl">
+            <h3 class="font-bold text-lg mb-2">WhatsApp Live Chat</h3>
+            <p class="text-xs text-gray-600 leading-relaxed">
+              An elegant customer service floating button featuring a status ping animation that anchors at the bottom right.
+            </p>
+          </div>
+          <div class="border border-gray-200 bg-white p-5 rounded-2xl">
+            <h3 class="font-bold text-lg mb-2">Patient Login Modal</h3>
+            <p class="text-xs text-gray-600 leading-relaxed">
+              Modular sign-in form popup supporting hide/show password eye button toggles and status load transitions.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- React Installation -->
+      <section id="react-install" class="mb-16 scroll-mt-16 border-t border-gray-200 pt-12">
+        <h2 class="text-3xl font-bold mb-6">React Version Setup</h2>
+        <p class="text-sm text-gray-600 mb-4">
+          The React version runs on <strong>TanStack Start</strong> (Server-side rendering, SSR) and uses Vite 7.
+        </p>
+        <div class="bg-gray-900 text-gray-100 p-4 rounded-xl font-mono text-sm space-y-2">
+          <p class="text-gray-500"># 1. Install packages (bun/npm/yarn)</p>
+          <p>npm install</p>
+          <p class="text-gray-500"># 2. Run local development server</p>
+          <p>npm run dev</p>
+        </div>
+        <p class="text-xs text-gray-500 mt-2">Open your browser and navigate to <strong>http://localhost:3000</strong>.</p>
+      </section>
+
+      <!-- React Structure -->
+      <section id="react-structure" class="mb-16 scroll-mt-16">
+        <h3 class="text-2xl font-bold mb-4">React Project Structure</h3>
+        <pre class="bg-gray-100 p-4 rounded-xl text-xs overflow-x-auto">
+src/
+├── components/
+│   ├── layout/       # Navbar, Footer, WhatsAppButton, LoginModal
+│   └── ui/           # Radix / shadcn base elements (button, dialog, tabs)
+├── lib/
+│   └── clinic-data.ts# All source data structure
+└── routes/           # Routing endpoints
+    ├── index.tsx     # Home
+    ├── booking.tsx   # Appointment wizard
+    ├── blog.tsx      # Blog Listing
+    └── doctors/      # Doctors detail ($id.tsx)</pre>
+      </section>
+
+      <!-- React Scripts -->
+      <section id="react-scripts" class="mb-16 scroll-mt-16">
+        <h3 class="text-2xl font-bold mb-4">React Scripts</h3>
+        <table class="w-full border text-sm text-left">
+          <thead class="bg-gray-50">
+            <tr>
+              <th class="p-3 border">Command</th>
+              <th class="p-3 border">Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="p-3 border font-mono">npm run dev</td>
+              <td class="p-3 border">Runs local development server (port 3000)</td>
+            </tr>
+            <tr>
+              <td class="p-3 border font-mono">npm run build</td>
+              <td class="p-3 border">Compiles production SSR bundle</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- HTML Installation -->
+      <section id="html-install" class="mb-16 scroll-mt-16 border-t border-gray-200 pt-12">
+        <h2 class="text-3xl font-bold mb-6">HTML Version Setup</h2>
+        <p class="text-sm text-gray-600 mb-4">
+          The HTML version compiles dynamic Handlebars partials using <strong>Vite</strong> and <strong>Tailwind CSS v4</strong>.
+        </p>
+        <div class="bg-gray-900 text-gray-100 p-4 rounded-xl font-mono text-sm space-y-2">
+          <p class="text-gray-500"># 1. Enter directory</p>
+          <p>cd html-template</p>
+          <p class="text-gray-500"># 2. Install compiler tools</p>
+          <p>npm install</p>
+          <p class="text-gray-500"># 3. Start development server</p>
+          <p>npm run dev</p>
+        </div>
+        <p class="text-xs text-gray-500 mt-2">Open your browser and navigate to <strong>http://localhost:5173</strong>.</p>
+      </section>
+
+      <!-- HTML Structure -->
+      <section id="html-structure" class="mb-16 scroll-mt-16">
+        <h3 class="text-2xl font-bold mb-4">HTML Project Structure</h3>
+        <pre class="bg-gray-100 p-4 rounded-xl text-xs overflow-x-auto">
+html-template/
+├── src/
+│   ├── css/
+│   │   └── style.css       # Tailwind 4 import directive
+│   ├── partials/           # Handlebars common headers/footers
+│   │   ├── head.html
+│   │   ├── navbar.html     # Switch theme & modal sign-in UI
+│   │   └── footer.html     # Floating whatsapp chat element
+│   ├── index.html          # Homepage template
+│   ├── services-detail.html# Dynamic service detail
+│   └── booking.html        # Booking wizard workflow
+└── vite.config.js          # Handlebars compilation settings</pre>
+      </section>
+
+      <!-- Customization Details -->
+      <section id="cust-colors" class="mb-16 scroll-mt-16 border-t border-gray-200 pt-12">
+        <h2 class="text-3xl font-bold mb-6">Customization Guides</h2>
+        
+        <h3 class="text-2xl font-bold mb-3">1. Customizing Colors & Dark Mode</h3>
+        <p class="text-sm text-gray-600 leading-relaxed mb-4">
+          Theme colors are defined as global CSS variables in:
+          <br>- **React version:** `src/styles.css`
+          <br>- **HTML version:** `html-template/src/css/style.css`
+        </p>
+        <p class="text-sm text-gray-600 leading-relaxed">
+          Modify the colors under `@theme` directive (e.g. `--color-primary`) to change the styling brand layout globally.
+        </p>
+      </section>
+
+      <section id="cust-data" class="mb-16 scroll-mt-16">
+        <h3 class="text-2xl font-bold mb-3">2. Updating Clinic Information</h3>
+        <p class="text-sm text-gray-600 leading-relaxed mb-4">
+          - **In React:** Edit the database file `src/lib/clinic-data.ts`. Change strings in `services`, `doctors`, or `posts` arrays.
+          <br>- **In HTML:** Edit the inline script arrays inside the specific detail pages like [booking.html](file:///d:/source_code/theme/zenithcare/html-template/src/booking.html), [doctors-detail.html](file:///d:/source_code/theme/zenithcare/html-template/src/doctors-detail.html), or [blog-detail.html](file:///d:/source_code/theme/zenithcare/html-template/src/blog-detail.html).
+        </p>
+      </section>
+
+      <section id="cust-images" class="mb-16 scroll-mt-16">
+        <h3 class="text-2xl font-bold mb-3">3. Managing Photography</h3>
+        <p class="text-sm text-gray-600 leading-relaxed mb-4">
+          All preview photography is loaded from remote Unsplash image strings. For actual production use, download the images and save them inside the local asset files (`src/assets/` or `html-template/src/assets/`), and update the paths.
+        </p>
+      </section>
+      
+      <!-- Footer Copyright -->
+      <footer class="border-t pt-8 mt-12 text-xs text-gray-400 text-center">
+        <p>&copy; ZenithCare Prime Clinic Theme. All rights reserved. Prepared for ThemeForest, Codester & TemplateMonster submissions.</p>
+      </footer>
+    </main>
+  </div>
+
+</body>
+</html>

@@ -5,12 +5,21 @@ import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { doctors } from "@/lib/clinic-data";
 
+import { PageSkeleton } from "@/components/layout/PageSkeleton";
+
 export const Route = createFileRoute("/doctors/$id")({
   loader: ({ params }) => {
     const doctor = doctors.find((d) => d.id === params.id);
     if (!doctor) throw notFound();
     return { doctor };
   },
+  pendingComponent: PageSkeleton,
+  head: ({ loaderData }) => ({
+    meta: [
+      { title: `${loaderData.doctor.name} — ${loaderData.doctor.specialty} Specialist` },
+      { name: "description", content: loaderData.doctor.bio },
+    ],
+  }),
   component: DoctorDetail,
 });
 

@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  {{> head }}
+  <title>ZenithCare Prime Clinic — Premium &amp; Modern Clinical Care in Jakarta</title>
+</head>
+<body class="min-h-screen bg-background font-sans text-foreground antialiased selection:bg-primary/20 selection:text-primary">
+
+  {{> navbar }}
+
+  <main class="pt-20">
+    <!-- HERO -->
+    <section class="relative overflow-hidden">
+      <div class="mesh-hero grain absolute inset-0 -z-10"></div>
+      <!-- Decorative blobs -->
+      <div class="absolute -top-20 -left-20 w-96 h-96 rounded-full bg-primary/10 blur-3xl -z-10"></div>
+      <div class="absolute top-40 -right-32 w-[28rem] h-[28rem] rounded-full bg-amber/20 blur-3xl -z-10"></div>
+
+      <div class="mx-auto max-w-7xl px-6 pt-12 lg:pt-20 pb-24 lg:pb-32 grid lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-7">
+          <div class="inline-flex items-center rounded-full border px-4 py-1.5 text-xs font-medium transition-colors bg-white/70 backdrop-blur border-primary/20">
+            <span class="w-2 h-2 rounded-full bg-success mr-2 animate-pulse"></span>
+            Now accepting same-day appointments
+          </div>
+          <h1 class="mt-6 font-display text-5xl sm:text-6xl lg:text-7xl leading-[1.05] text-foreground">
+            Your health,<br />
+            <span class="italic text-primary">our priority.</span>
+          </h1>
+          <p class="mt-6 text-lg text-foreground/70 max-w-xl">
+            A warm, modern clinic where 25+ board-certified specialists deliver care
+            that feels personal — backed by the precision of a premium hospital.
+          </p>
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a href="booking.html" class="inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm font-medium cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring bg-primary text-primary-foreground shadow hover:bg-primary/90 rounded-full px-7 h-12 text-base">
+              <i data-lucide="calendar" class="w-4 h-4"></i>
+              Book an Appointment
+            </a>
+            <a href="services.html" class="inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm font-medium cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring border border-input bg-background shadow-sm hover:bg-accent hover:text-accent-foreground rounded-full px-7 h-12 text-base border-foreground/20">
+              Explore Services
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </a>
+          </div>
+
+          <!-- Floating stat cards — data from clinic-data.ts stats[] -->
+          <div class="mt-12 grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div class="glass rounded-2xl px-4 py-3 soft-shadow transition-all duration-700 opacity-100 translate-y-0">
+              <p class="font-display text-2xl text-primary">10,000+</p>
+              <p class="text-xs text-muted-foreground mt-0.5">Happy patients</p>
+            </div>
+            <div class="glass rounded-2xl px-4 py-3 soft-shadow transition-all duration-700 opacity-100 translate-y-0">
+              <p class="font-display text-2xl text-primary">25+</p>
+              <p class="text-xs text-muted-foreground mt-0.5">Board-certified doctors</p>
+            </div>
+            <div class="glass rounded-2xl px-4 py-3 soft-shadow transition-all duration-700 opacity-100 translate-y-0">
+              <p class="font-display text-2xl text-primary">15</p>
+              <p class="text-xs text-muted-foreground mt-0.5">Years of care</p>
+            </div>
+            <div class="glass rounded-2xl px-4 py-3 soft-shadow transition-all duration-700 opacity-100 translate-y-0">
+              <p class="font-display text-2xl text-primary">4.9</p>
+              <p class="text-xs text-muted-foreground mt-0.5">Google rating</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 relative">
+          <div class="relative aspect-[4/5] rounded-[2.5rem] overflow-hidden soft-shadow">
+            <img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=1200&q=80" alt="Doctor caring for a patient" class="w-full h-full object-cover" loading="eager" />
+            <div class="absolute inset-0 bg-gradient-to-t from-primary/30 via-transparent to-transparent"></div>
+          </div>
+
+          <!-- Floating card -->
+          <div class="absolute -left-4 lg:-left-12 bottom-10 glass rounded-2xl p-4 w-64 soft-shadow">
+            <div class="flex items-center gap-3">
+              <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=200&q=80" alt="Dr. Amelia" class="w-12 h-12 rounded-full object-cover ring-2 ring-primary" />
+              <div>
+                <p class="text-sm font-semibold">Dr. Amelia Hartono</p>
+                <p class="text-xs text-muted-foreground">Cardiology &middot; Today</p>
+              </div>
+            </div>
+            <div class="mt-3 flex items-center justify-between text-xs">
+              <span class="flex items-center gap-1 text-amber">
+                <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+              </span>
+              <span class="text-muted-foreground">4.9 &middot; 312 reviews</span>
+            </div>
+          </div>
+
+          <div class="absolute -right-2 top-10 glass rounded-2xl p-3 soft-shadow flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-success"></span>
+            <span class="text-sm font-medium">Open until 21:00</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="py-24 sm:py-32">
+      <div class="mx-auto max-w-7xl px-6">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14">
+          <div class="max-w-xl">
+            <p class="text-sm uppercase tracking-[0.2em] text-primary font-medium">Our Care</p>
+            <h2 class="mt-3 font-display text-4xl sm:text-5xl">
+              Specialties designed around <em class="text-primary">you</em>
+            </h2>
+          </div>
+          <a href="services.html" class="text-primary font-medium inline-flex items-center gap-2 group">
+            View all services
+            <i data-lucide="arrow-right" class="w-4 h-4 transition-transform group-hover:translate-x-1"></i>
+          </a>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <!-- Cardiology -->
+          <a href="services.html" class="group relative rounded-3xl border bg-card p-6 hover:border-primary/40 hover:-translate-y-1 transition-all duration-300 soft-shadow">
+            <div class="w-12 h-12 rounded-2xl bg-mint grid place-items-center text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-colors">
+              <i data-lucide="heart" class="w-6 h-6"></i>
+            </div>
+            <h3 class="mt-5 font-display text-xl">Cardiology</h3>
+            <p class="mt-2 text-sm text-muted-foreground leading-relaxed">Comprehensive heart care, screenings &amp; rehabilitation.</p>
+            <span class="mt-5 inline-flex items-center gap-1 text-sm font-medium text-primary">
+              Learn more <i data-lucide="chevron-right" class="w-4 h-4"></i>
+            </span>
+          </a>
+          <!-- Neurology -->
+          <a href="services.html" class="group relative rounded-3xl border bg-card p-6 hover:border-primary/40 hover:-translate-y-1 transition-all duration-300 soft-shadow">
+            <div class="w-12 h-12 rounded-2xl bg-mint grid place-items-center text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-colors">
+              <i data-lucide="brain" class="w-6 h-6"></i>
+            </div>
+            <h3 class="mt-5 font-display text-xl">Neurology</h3>
+            <p class="mt-2 text-sm text-muted-foreground leading-relaxed">Care for the brain, spine and nervous system.</p>
+            <span class="mt-5 inline-flex items-center gap-1 text-sm font-medium text-primary">
+              Learn more <i data-lucide="chevron-right" class="w-4 h-4"></i>
+            </span>
+          </a>
+          <!-- Orthopedics -->
+          <a href="services.html" class="group relative rounded-3xl border bg-card p-6 hover:border-primary/40 hover:-translate-y-1 transition-all duration-300 soft-shadow">
+            <div class="w-12 h-12 rounded-2xl bg-mint grid place-items-center text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-colors">
+              <i data-lucide="bone" class="w-6 h-6"></i>
+            </div>
+            <h3 class="mt-5 font-display text-xl">Orthopedics</h3>
+            <p class="mt-2 text-sm text-muted-foreground leading-relaxed">Bones, joints and sports recovery.</p>
+            <span class="mt-5 inline-flex items-center gap-1 text-sm font-medium text-primary">
+              Learn more <i data-lucide="chevron-right" class="w-4 h-4"></i>
+            </span>
+          </a>
+          <!-- Internal Medicine -->
+          <a href="services.html" class="group relative rounded-3xl border bg-card p-6 hover:border-primary/40 hover:-translate-y-1 transition-all duration-300 soft-shadow">
+            <div class="w-12 h-12 rounded-2xl bg-mint grid place-items-center text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-colors">
+              <i data-lucide="stethoscope" class="w-6 h-6"></i>
+            </div>
+            <h3 class="mt-5 font-display text-xl">Internal Medicine</h3>
+            <p class="mt-2 text-sm text-muted-foreground leading-relaxed">Whole-body general care for adults.</p>
+            <span class="mt-5 inline-flex items-center gap-1 text-sm font-medium text-primary">
+              Learn more <i data-lucide="chevron-right" class="w-4 h-4"></i>
+            </span>
+          </a>
+          <!-- Dental & Oral -->
+          <a href="services.html" class="group relative rounded-3xl border bg-card p-6 hover:border-primary/40 hover:-translate-y-1 transition-all duration-300 soft-shadow">
+            <div class="w-12 h-12 rounded-2xl bg-mint grid place-items-center text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-colors">
+              <i data-lucide="smile" class="w-6 h-6"></i>
+            </div>
+            <h3 class="mt-5 font-display text-xl">Dental &amp; Oral</h3>
+            <p class="mt-2 text-sm text-muted-foreground leading-relaxed">Cleaning, cosmetic dentistry &amp; orthodontics.</p>
+            <span class="mt-5 inline-flex items-center gap-1 text-sm font-medium text-primary">
+              Learn more <i data-lucide="chevron-right" class="w-4 h-4"></i>
+            </span>
+          </a>
+          <!-- Pediatrics -->
+          <a href="services.html" class="group relative rounded-3xl border bg-card p-6 hover:border-primary/40 hover:-translate-y-1 transition-all duration-300 soft-shadow">
+            <div class="w-12 h-12 rounded-2xl bg-mint grid place-items-center text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-colors">
+              <i data-lucide="baby" class="w-6 h-6"></i>
+            </div>
+            <h3 class="mt-5 font-display text-xl">Pediatrics</h3>
+            <p class="mt-2 text-sm text-muted-foreground leading-relaxed">Gentle care for newborns, children &amp; teens.</p>
+            <span class="mt-5 inline-flex items-center gap-1 text-sm font-medium text-primary">
+              Learn more <i data-lucide="chevron-right" class="w-4 h-4"></i>
+            </span>
+          </a>
+          <!-- Ophthalmology -->
+          <a href="services.html" class="group relative rounded-3xl border bg-card p-6 hover:border-primary/40 hover:-translate-y-1 transition-all duration-300 soft-shadow">
+            <div class="w-12 h-12 rounded-2xl bg-mint grid place-items-center text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-colors">
+              <i data-lucide="eye" class="w-6 h-6"></i>
+            </div>
+            <h3 class="mt-5 font-display text-xl">Ophthalmology</h3>
+            <p class="mt-2 text-sm text-muted-foreground leading-relaxed">Vision exams, screenings and surgery referrals.</p>
+            <span class="mt-5 inline-flex items-center gap-1 text-sm font-medium text-primary">
+              Learn more <i data-lucide="chevron-right" class="w-4 h-4"></i>
+            </span>
+          </a>
+          <!-- Psychology & Mental Health -->
+          <a href="services.html" class="group relative rounded-3xl border bg-card p-6 hover:border-primary/40 hover:-translate-y-1 transition-all duration-300 soft-shadow">
+            <div class="w-12 h-12 rounded-2xl bg-mint grid place-items-center text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-colors">
+              <i data-lucide="sparkles" class="w-6 h-6"></i>
+            </div>
+            <h3 class="mt-5 font-display text-xl">Psychology &amp; Mental Health</h3>
+            <p class="mt-2 text-sm text-muted-foreground leading-relaxed">Therapy, counselling and stress management.</p>
+            <span class="mt-5 inline-flex items-center gap-1 text-sm font-medium text-primary">
+              Learn more <i data-lucide="chevron-right" class="w-4 h-4"></i>
+            </span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- DOCTORS -->
+    <section class="py-24 bg-gradient-to-b from-mint/30 to-background">
+      <div class="mx-auto max-w-7xl px-6">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+          <div class="max-w-xl">
+            <p class="text-sm uppercase tracking-[0.2em] text-primary font-medium">Meet the Team</p>
+            <h2 class="mt-3 font-display text-4xl sm:text-5xl">
+              Doctors you can <em class="text-primary">trust</em>
+            </h2>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="filterHomeDoctors('All', this)" class="home-filter-btn px-4 py-2 rounded-full text-sm font-medium transition-colors bg-primary text-primary-foreground">All</button>
+            <button onclick="filterHomeDoctors('General', this)" class="home-filter-btn px-4 py-2 rounded-full text-sm font-medium transition-colors bg-card border hover:border-primary/40">General</button>
+            <button onclick="filterHomeDoctors('Specialist', this)" class="home-filter-btn px-4 py-2 rounded-full text-sm font-medium transition-colors bg-card border hover:border-primary/40">Specialist</button>
+            <button onclick="filterHomeDoctors('Dental', this)" class="home-filter-btn px-4 py-2 rounded-full text-sm font-medium transition-colors bg-card border hover:border-primary/40">Dental</button>
+          </div>
+        </div>
+
+        <div class="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Dr. Amelia Hartono -->
+          <article class="home-doctor-card group rounded-3xl bg-card border overflow-hidden soft-shadow hover:-translate-y-1 transition-all duration-300" data-category="Specialist">
+            <div class="aspect-[4/3] overflow-hidden bg-mint">
+              <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=800&q=80" alt="Dr. Amelia Hartono" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            </div>
+            <div class="p-6">
+              <div class="flex items-center justify-between">
+                <div class="inline-flex items-center border px-2.5 py-0.5 text-xs font-semibold rounded-full bg-mint text-primary border-0">Cardiology</div>
+                <span class="text-xs font-medium text-success flex items-center gap-1">
+                  <span class="w-1.5 h-1.5 rounded-full bg-success"></span> Available today
+                </span>
+              </div>
+              <h3 class="mt-4 font-display text-2xl">Dr. Amelia Hartono</h3>
+              <p class="text-sm text-muted-foreground">MD, FACC</p>
+              <div class="mt-3 flex items-center gap-2 text-sm">
+                <span class="flex text-amber">
+                  <i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                </span>
+                <span class="text-muted-foreground">4.9 &middot; 312</span>
+              </div>
+              <p class="mt-3 text-xs text-muted-foreground">Practice: Mon &middot; Wed &middot; Fri</p>
+              <div class="mt-5 flex gap-2">
+                <a href="doctors-detail.html?id=amelia-hartono" class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full text-sm font-medium cursor-pointer transition-colors border border-input bg-background shadow-sm hover:bg-accent hover:text-accent-foreground h-8 px-3 text-xs flex-1">View profile</a>
+                <a href="booking.html?doctor=amelia-hartono" class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full text-sm font-medium cursor-pointer transition-colors bg-primary text-primary-foreground shadow hover:bg-primary/90 h-8 px-3 text-xs flex-1">Book</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Dr. Surya Wibawa -->
+          <article class="home-doctor-card group rounded-3xl bg-card border overflow-hidden soft-shadow hover:-translate-y-1 transition-all duration-300" data-category="Specialist">
+            <div class="aspect-[4/3] overflow-hidden bg-mint">
+              <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=800&q=80" alt="Dr. Surya Wibawa" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            </div>
+            <div class="p-6">
+              <div class="flex items-center justify-between">
+                <div class="inline-flex items-center border px-2.5 py-0.5 text-xs font-semibold rounded-full bg-mint text-primary border-0">Neurology</div>
+                <span class="text-xs font-medium text-success flex items-center gap-1">
+                  <span class="w-1.5 h-1.5 rounded-full bg-success"></span> Available today
+                </span>
+              </div>
+              <h3 class="mt-4 font-display text-2xl">Dr. Surya Wibawa</h3>
+              <p class="text-sm text-muted-foreground">MD, PhD</p>
+              <div class="mt-3 flex items-center gap-2 text-sm">
+                <span class="flex text-amber">
+                  <i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                </span>
+                <span class="text-muted-foreground">4.8 &middot; 188</span>
+              </div>
+              <p class="mt-3 text-xs text-muted-foreground">Practice: Tue &middot; Thu &middot; Sat</p>
+              <div class="mt-5 flex gap-2">
+                <a href="doctors-detail.html?id=surya-wibawa" class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full text-sm font-medium cursor-pointer transition-colors border border-input bg-background shadow-sm hover:bg-accent hover:text-accent-foreground h-8 px-3 text-xs flex-1">View profile</a>
+                <a href="booking.html?doctor=surya-wibawa" class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full text-sm font-medium cursor-pointer transition-colors bg-primary text-primary-foreground shadow hover:bg-primary/90 h-8 px-3 text-xs flex-1">Book</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Dr. Salsa Pradipta -->
+          <article class="home-doctor-card group rounded-3xl bg-card border overflow-hidden soft-shadow hover:-translate-y-1 transition-all duration-300" data-category="Dental">
+            <div class="aspect-[4/3] overflow-hidden bg-mint">
+              <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=800&q=80" alt="Dr. Salsa Pradipta" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            </div>
+            <div class="p-6">
+              <div class="flex items-center justify-between">
+                <div class="inline-flex items-center border px-2.5 py-0.5 text-xs font-semibold rounded-full bg-mint text-primary border-0">Dental &amp; Oral</div>
+                <span class="text-xs font-medium text-success flex items-center gap-1">
+                  <span class="w-1.5 h-1.5 rounded-full bg-success"></span> Available today
+                </span>
+              </div>
+              <h3 class="mt-4 font-display text-2xl">Dr. Salsa Pradipta</h3>
+              <p class="text-sm text-muted-foreground">DDS</p>
+              <div class="mt-3 flex items-center gap-2 text-sm">
+                <span class="flex text-amber">
+                  <i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                </span>
+                <span class="text-muted-foreground">5.0 &middot; 421</span>
+              </div>
+              <p class="mt-3 text-xs text-muted-foreground">Practice: Mon &middot; Tue &middot; Thu &middot; Fri</p>
+              <div class="mt-5 flex gap-2">
+                <a href="doctors-detail.html?id=salsa-pradipta" class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full text-sm font-medium cursor-pointer transition-colors border border-input bg-background shadow-sm hover:bg-accent hover:text-accent-foreground h-8 px-3 text-xs flex-1">View profile</a>
+                <a href="booking.html?doctor=salsa-pradipta" class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full text-sm font-medium cursor-pointer transition-colors bg-primary text-primary-foreground shadow hover:bg-primary/90 h-8 px-3 text-xs flex-1">Book</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Dr. Putri Anjani -->
+          <article class="home-doctor-card group rounded-3xl bg-card border overflow-hidden soft-shadow hover:-translate-y-1 transition-all duration-300" data-category="General">
+            <div class="aspect-[4/3] overflow-hidden bg-mint">
+              <img src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?w=800&q=80" alt="Dr. Putri Anjani" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            </div>
+            <div class="p-6">
+              <div class="flex items-center justify-between">
+                <div class="inline-flex items-center border px-2.5 py-0.5 text-xs font-semibold rounded-full bg-mint text-primary border-0">Internal Medicine</div>
+                <span class="text-xs text-muted-foreground">Fully booked</span>
+              </div>
+              <h3 class="mt-4 font-display text-2xl">Dr. Putri Anjani</h3>
+              <p class="text-sm text-muted-foreground">MD</p>
+              <div class="mt-3 flex items-center gap-2 text-sm">
+                <span class="flex text-amber">
+                  <i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                </span>
+                <span class="text-muted-foreground">4.9 &middot; 256</span>
+              </div>
+              <p class="mt-3 text-xs text-muted-foreground">Practice: Mon &middot; Wed &middot; Fri &middot; Sat</p>
+              <div class="mt-5 flex gap-2">
+                <a href="doctors-detail.html?id=putri-anjani" class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full text-sm font-medium cursor-pointer transition-colors border border-input bg-background shadow-sm hover:bg-accent hover:text-accent-foreground h-8 px-3 text-xs flex-1">View profile</a>
+                <a href="booking.html?doctor=putri-anjani" class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full text-sm font-medium cursor-pointer transition-colors bg-primary text-primary-foreground shadow hover:bg-primary/90 h-8 px-3 text-xs flex-1">Book</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Dr. Nadira Larasati -->
+          <article class="home-doctor-card group rounded-3xl bg-card border overflow-hidden soft-shadow hover:-translate-y-1 transition-all duration-300" data-category="Specialist">
+            <div class="aspect-[4/3] overflow-hidden bg-mint">
+              <img src="https://images.unsplash.com/photo-1551601651-2a8555f1a136?w=800&q=80" alt="Dr. Nadira Larasati" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            </div>
+            <div class="p-6">
+              <div class="flex items-center justify-between">
+                <div class="inline-flex items-center border px-2.5 py-0.5 text-xs font-semibold rounded-full bg-mint text-primary border-0">Pediatrics</div>
+                <span class="text-xs font-medium text-success flex items-center gap-1">
+                  <span class="w-1.5 h-1.5 rounded-full bg-success"></span> Available today
+                </span>
+              </div>
+              <h3 class="mt-4 font-display text-2xl">Dr. Nadira Larasati</h3>
+              <p class="text-sm text-muted-foreground">MD</p>
+              <div class="mt-3 flex items-center gap-2 text-sm">
+                <span class="flex text-amber">
+                  <i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                </span>
+                <span class="text-muted-foreground">4.9 &middot; 367</span>
+              </div>
+              <p class="mt-3 text-xs text-muted-foreground">Practice: Tue &middot; Wed &middot; Thu &middot; Sat</p>
+              <div class="mt-5 flex gap-2">
+                <a href="doctors-detail.html?id=nadira-larasati" class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full text-sm font-medium cursor-pointer transition-colors border border-input bg-background shadow-sm hover:bg-accent hover:text-accent-foreground h-8 px-3 text-xs flex-1">View profile</a>
+                <a href="booking.html?doctor=nadira-larasati" class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full text-sm font-medium cursor-pointer transition-colors bg-primary text-primary-foreground shadow hover:bg-primary/90 h-8 px-3 text-xs flex-1">Book</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Dr. Marco Tanu -->
+          <article class="home-doctor-card group rounded-3xl bg-card border overflow-hidden soft-shadow hover:-translate-y-1 transition-all duration-300" data-category="Specialist">
+            <div class="aspect-[4/3] overflow-hidden bg-mint">
+              <img src="https://images.unsplash.com/photo-1537368910025-700350fe46c7?w=800&q=80" alt="Dr. Marco Tanu" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            </div>
+            <div class="p-6">
+              <div class="flex items-center justify-between">
+                <div class="inline-flex items-center border px-2.5 py-0.5 text-xs font-semibold rounded-full bg-mint text-primary border-0">Orthopedics</div>
+                <span class="text-xs font-medium text-success flex items-center gap-1">
+                  <span class="w-1.5 h-1.5 rounded-full bg-success"></span> Available today
+                </span>
+              </div>
+              <h3 class="mt-4 font-display text-2xl">Dr. Marco Tanu</h3>
+              <p class="text-sm text-muted-foreground">MD, FRCS</p>
+              <div class="mt-3 flex items-center gap-2 text-sm">
+                <span class="flex text-amber">
+                  <i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                </span>
+                <span class="text-muted-foreground">4.7 &middot; 142</span>
+              </div>
+              <p class="mt-3 text-xs text-muted-foreground">Practice: Mon &middot; Thu &middot; Fri</p>
+              <div class="mt-5 flex gap-2">
+                <a href="doctors-detail.html?id=marco-tanu" class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full text-sm font-medium cursor-pointer transition-colors border border-input bg-background shadow-sm hover:bg-accent hover:text-accent-foreground h-8 px-3 text-xs flex-1">View profile</a>
+                <a href="booking.html?doctor=marco-tanu" class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full text-sm font-medium cursor-pointer transition-colors bg-primary text-primary-foreground shadow hover:bg-primary/90 h-8 px-3 text-xs flex-1">Book</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHY CHOOSE US -->
+    <section class="py-24">
+      <div class="mx-auto max-w-7xl px-6 grid lg:grid-cols-2 gap-16 items-center">
+        <div class="relative">
+          <div class="aspect-square rounded-[2.5rem] overflow-hidden soft-shadow">
+            <img src="https://images.unsplash.com/photo-1631815588090-d4bfec5b1ccb?w=1000&q=80" alt="Modern clinic interior" class="w-full h-full object-cover" />
+          </div>
+          <div class="absolute -bottom-6 -right-6 hidden sm:block bg-amber rounded-3xl p-6 w-56 soft-shadow">
+            <p class="font-display text-3xl text-foreground">15+</p>
+            <p class="text-sm text-foreground/80 mt-1">years caring for families in Jakarta</p>
+          </div>
+        </div>
+        <div>
+          <p class="text-sm uppercase tracking-[0.2em] text-primary font-medium">Why ZenithCare Prime</p>
+          <h2 class="mt-3 font-display text-4xl sm:text-5xl">
+            A clinic that feels less <em class="text-primary">clinical</em>.
+          </h2>
+          <p class="mt-4 text-foreground/70 max-w-lg">
+            We've reimagined what healthcare can feel like — warm spaces, respectful schedules, and doctors who actually listen.
+          </p>
+          <ul class="mt-10 space-y-6">
+            <li class="flex gap-4">
+              <span class="shrink-0 w-12 h-12 rounded-2xl bg-mint grid place-items-center text-primary">
+                <i data-lucide="shield-check" class="w-6 h-6"></i>
+              </span>
+              <div>
+                <h4 class="font-display text-lg">Board-certified &amp; experienced</h4>
+                <p class="text-sm text-muted-foreground mt-1">Every doctor on our team is licensed, peer-reviewed and continually trained.</p>
+              </div>
+            </li>
+            <li class="flex gap-4">
+              <span class="shrink-0 w-12 h-12 rounded-2xl bg-mint grid place-items-center text-primary">
+                <i data-lucide="clock" class="w-6 h-6"></i>
+              </span>
+              <div>
+                <h4 class="font-display text-lg">Open 7 days &middot; 07:00–21:00</h4>
+                <p class="text-sm text-muted-foreground mt-1">Evening and weekend slots designed around modern, busy lives.</p>
+              </div>
+            </li>
+            <li class="flex gap-4">
+              <span class="shrink-0 w-12 h-12 rounded-2xl bg-mint grid place-items-center text-primary">
+                <i data-lucide="credit-card" class="w-6 h-6"></i>
+              </span>
+              <div>
+                <h4 class="font-display text-lg">BPJS &amp; private insurance</h4>
+                <p class="text-sm text-muted-foreground mt-1">We accept major insurance providers and offer transparent self-pay rates.</p>
+              </div>
+            </li>
+            <li class="flex gap-4">
+              <span class="shrink-0 w-12 h-12 rounded-2xl bg-mint grid place-items-center text-primary">
+                <i data-lucide="smartphone" class="w-6 h-6"></i>
+              </span>
+              <div>
+                <h4 class="font-display text-lg">Effortless online booking</h4>
+                <p class="text-sm text-muted-foreground mt-1">Reserve, reschedule and receive medical records — all from your phone.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="py-24 bg-gradient-to-b from-background via-mint/40 to-background">
+      <div class="mx-auto max-w-4xl px-6 text-center">
+        <i data-lucide="quote" class="w-10 h-10 text-primary mx-auto"></i>
+        <blockquote id="testimonial-text" class="mt-6 font-display text-2xl sm:text-3xl leading-snug text-foreground">
+          "The team at ZenithCare Prime made me feel genuinely cared for. The space is beautiful and the doctors actually listen."
+        </blockquote>
+        <div class="mt-8 flex flex-col items-center gap-2">
+          <img id="testimonial-photo" src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=400&q=80" alt="Diana Kusuma" class="w-14 h-14 rounded-full object-cover ring-2 ring-primary" />
+          <p id="testimonial-name" class="font-medium">Diana Kusuma</p>
+          <p id="testimonial-role" class="text-sm text-muted-foreground">Patient · 2 years</p>
+        </div>
+        <div class="mt-8 flex justify-center gap-2">
+          <button onclick="setTestimonial(0)" aria-label="Slide 1" class="testimonial-dot h-1.5 rounded-full transition-all w-8 bg-primary"></button>
+          <button onclick="setTestimonial(1)" aria-label="Slide 2" class="testimonial-dot h-1.5 rounded-full transition-all w-1.5 bg-foreground/20"></button>
+          <button onclick="setTestimonial(2)" aria-label="Slide 3" class="testimonial-dot h-1.5 rounded-full transition-all w-1.5 bg-foreground/20"></button>
+        </div>
+      </div>
+    </section>
+
+    <script>
+    (function() {
+      const testimonials = [
+        { name: "Diana Kusuma", role: "Patient · 2 years", text: "The team at ZenithCare Prime made me feel genuinely cared for. The space is beautiful and the doctors actually listen.", photo: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=400&q=80" },
+        { name: "Aditya Pranata", role: "Patient · 5 years", text: "Booking online took less than a minute and they followed up by WhatsApp. Best healthcare experience I've had in Jakarta.", photo: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400&q=80" },
+        { name: "Rina Marlina", role: "Mother of two", text: "Dr. Nadira is incredible with my kids. The pediatric waiting area is calm, warm, and feels like a cozy living room.", photo: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=400&q=80" },
+      ];
+      let current = 0;
+      window.setTestimonial = function(i) {
+        current = i;
+        const t = testimonials[i];
+        document.getElementById('testimonial-text').textContent = '"' + t.text + '"';
+        document.getElementById('testimonial-photo').src = t.photo;
+        document.getElementById('testimonial-photo').alt = t.name;
+        document.getElementById('testimonial-name').textContent = t.name;
+        document.getElementById('testimonial-role').textContent = t.role;
+        document.querySelectorAll('.testimonial-dot').forEach((dot, idx) => {
+          dot.className = 'testimonial-dot h-1.5 rounded-full transition-all ' + (idx === i ? 'w-8 bg-primary' : 'w-1.5 bg-foreground/20');
+        });
+      };
+      setInterval(() => { window.setTestimonial((current + 1) % testimonials.length); }, 5000);
+    })();
+
+    window.filterHomeDoctors = function(category, btn) {
+      document.querySelectorAll('.home-filter-btn').forEach(b => {
+        b.className = 'home-filter-btn px-4 py-2 rounded-full text-sm font-medium transition-colors ' +
+          (b === btn ? 'bg-primary text-primary-foreground' : 'bg-card border hover:border-primary/40');
+      });
+      document.querySelectorAll('.home-doctor-card').forEach(card => {
+        const cat = card.dataset.category;
+        const show = category === 'All' || cat === category;
+        card.style.display = show ? '' : 'none';
+      });
+    };
+    </script>
+
+    <!-- BLOG PREVIEW -->
+    <section class="py-24">
+      <div class="mx-auto max-w-7xl px-6">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+          <div>
+            <p class="text-sm uppercase tracking-[0.2em] text-primary font-medium">Health Tips</p>
+            <h2 class="mt-3 font-display text-4xl sm:text-5xl">From our specialists</h2>
+          </div>
+          <a href="blog.html" class="text-primary font-medium inline-flex items-center gap-2 group">
+            All articles
+            <i data-lucide="arrow-right" class="w-4 h-4 transition-transform group-hover:translate-x-1"></i>
+          </a>
+        </div>
+        <div class="grid md:grid-cols-3 gap-6">
+          <!-- Post 1 -->
+          <article class="group rounded-3xl bg-card border overflow-hidden soft-shadow hover:-translate-y-1 transition-all duration-300">
+            <div class="aspect-[16/10] overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1505751172876-fa1923c5c528?w=1200&q=80" alt="Heart health checks you should not skip in your 30s" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            </div>
+            <div class="p-6">
+              <div class="flex items-center justify-between text-xs">
+                <div class="inline-flex items-center border px-2.5 py-0.5 font-semibold rounded-full bg-mint text-primary border-0">Cardiology</div>
+                <span class="text-muted-foreground">May 18, 2026</span>
+              </div>
+              <h3 class="mt-4 font-display text-xl leading-snug group-hover:text-primary transition-colors">
+                Heart health checks you should not skip in your 30s
+              </h3>
+              <p class="mt-2 text-sm text-muted-foreground">Five simple screenings that quietly protect decades of life ahead.</p>
+            </div>
+          </article>
+          <!-- Post 2 -->
+          <article class="group rounded-3xl bg-card border overflow-hidden soft-shadow hover:-translate-y-1 transition-all duration-300">
+            <div class="aspect-[16/10] overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1607619056574-7b8d3ee536b2?w=1200&q=80" alt="Building kids' immunity through the seasons" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            </div>
+            <div class="p-6">
+              <div class="flex items-center justify-between text-xs">
+                <div class="inline-flex items-center border px-2.5 py-0.5 font-semibold rounded-full bg-mint text-primary border-0">Pediatrics</div>
+                <span class="text-muted-foreground">May 12, 2026</span>
+              </div>
+              <h3 class="mt-4 font-display text-xl leading-snug group-hover:text-primary transition-colors">
+                Building kids' immunity through the seasons
+              </h3>
+              <p class="mt-2 text-sm text-muted-foreground">What pediatricians actually recommend — beyond the vitamin aisle.</p>
+            </div>
+          </article>
+          <!-- Post 3 -->
+          <article class="group rounded-3xl bg-card border overflow-hidden soft-shadow hover:-translate-y-1 transition-all duration-300">
+            <div class="aspect-[16/10] overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1545205597-3d9d02c29597?w=1200&q=80" alt="Mindful mornings: a 10-minute routine that lowers stress" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            </div>
+            <div class="p-6">
+              <div class="flex items-center justify-between text-xs">
+                <div class="inline-flex items-center border px-2.5 py-0.5 font-semibold rounded-full bg-mint text-primary border-0">Mental Health</div>
+                <span class="text-muted-foreground">May 04, 2026</span>
+              </div>
+              <h3 class="mt-4 font-display text-xl leading-snug group-hover:text-primary transition-colors">
+                Mindful mornings: a 10-minute routine that lowers stress
+              </h3>
+              <p class="mt-2 text-sm text-muted-foreground">A psychologist-designed micro-ritual that fits before your first coffee.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA BANNER -->
+    <section class="py-16">
+      <div class="mx-auto max-w-7xl px-6">
+        <div class="relative overflow-hidden rounded-[2.5rem] bg-primary text-primary-foreground p-10 sm:p-16 soft-shadow">
+          <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-amber/30 blur-3xl"></div>
+          <div class="absolute -bottom-32 -left-16 w-96 h-96 rounded-full bg-white/10 blur-3xl"></div>
+          <div class="relative grid lg:grid-cols-2 gap-10 items-center">
+            <div>
+              <h2 class="font-display text-3xl sm:text-5xl leading-tight">
+                Don't put your health on hold.
+              </h2>
+              <p class="mt-4 text-primary-foreground/80 max-w-md">
+                Book today and a care coordinator will confirm your appointment within minutes.
+              </p>
+            </div>
+            <form onsubmit="event.preventDefault()" class="glass rounded-2xl p-3 flex flex-col sm:flex-row gap-2">
+              <input placeholder="Your name" class="flex h-9 w-full rounded-xl border-0 bg-white/90 px-3 py-1 text-base text-foreground shadow-sm transition-colors placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring md:text-sm" />
+              <input placeholder="Phone number" class="flex h-9 w-full rounded-xl border-0 bg-white/90 px-3 py-1 text-base text-foreground shadow-sm transition-colors placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring md:text-sm" />
+              <button type="submit" class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl text-sm font-medium cursor-pointer transition-colors bg-amber hover:bg-amber/90 text-foreground shadow h-9 px-4 py-2">
+                <i data-lucide="check" class="w-4 h-4"></i> Request callback
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  {{> footer }}
+
+</body>
+</html>

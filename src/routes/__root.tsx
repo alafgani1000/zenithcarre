@@ -11,6 +11,8 @@ import {
 import appCss from "../styles.css?url";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
+import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
+import { BackToTop } from "@/components/layout/BackToTop";
 import { Toaster } from "@/components/ui/sonner";
 
 function NotFoundComponent() {
@@ -74,14 +76,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "MediCare Prime Clinic — Your Health, Our Priority" },
+      { title: "ZenithCare Prime Clinic — Your Health, Our Priority" },
       {
         name: "description",
         content:
-          "MediCare Prime Clinic offers warm, modern healthcare with board-certified doctors across 8+ specialties. Book your appointment online in minutes.",
+          "ZenithCare Prime Clinic offers warm, modern healthcare with board-certified doctors across 8+ specialties. Book your appointment online in minutes.",
       },
-      { name: "author", content: "MediCare Prime Clinic" },
-      { property: "og:title", content: "MediCare Prime Clinic" },
+      { name: "author", content: "ZenithCare Prime Clinic" },
+      { property: "og:title", content: "ZenithCare Prime Clinic" },
       { property: "og:description", content: "Modern, human-centered clinical care." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -107,6 +109,20 @@ function RootShell({ children }: { children: React.ReactNode }) {
     <html lang="en">
       <head>
         <HeadContent />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              try {
+                const theme = localStorage.getItem('zenithcare-theme') || 'light';
+                if (theme === 'dark' || (theme === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                  document.documentElement.classList.add('dark');
+                } else {
+                  document.documentElement.classList.remove('dark');
+                }
+              } catch (e) {}
+            `,
+          }}
+        />
       </head>
       <body>
         {children}
@@ -125,6 +141,8 @@ function RootComponent() {
         <Outlet />
       </main>
       <Footer />
+      <WhatsAppButton />
+      <BackToTop />
       <Toaster richColors position="top-center" />
     </QueryClientProvider>
   );

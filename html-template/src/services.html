@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  {{> head }}
+  <title>Specialist Medical Services — ZenithCare Prime Clinic</title>
+  <meta name="description" content="Explore our specialties: cardiology, pediatrics, dental, orthopedics, neurology, mental health, and general check-ups." />
+</head>
+<body class="min-h-screen bg-background font-sans text-foreground antialiased selection:bg-primary/20 selection:text-primary">
+
+  {{> navbar }}
+
+  <main class="pt-20">
+    <!-- PAGE HERO -->
+    <section class="relative overflow-hidden">
+      <div class="mesh-hero absolute inset-0 -z-10 opacity-70"></div>
+      <div class="mx-auto max-w-7xl px-6 py-20 lg:py-24 text-center">
+        <p class="text-sm uppercase tracking-[0.25em] text-primary font-medium">Our Services</p>
+        <h1 class="mt-4 font-display text-5xl sm:text-6xl">Care for every chapter of life</h1>
+        <p class="mt-5 text-lg text-foreground/70 max-w-2xl mx-auto">From routine check-ups to specialist consultations — explore our full menu of care.</p>
+      </div>
+    </section>
+
+    <!-- SERVICES GRID -->
+    <section class="py-16">
+      <div class="mx-auto max-w-7xl px-6 grid lg:grid-cols-12 gap-10">
+        <div class="lg:col-span-9">
+          <!-- Filter buttons -->
+          <div class="flex flex-wrap gap-2 mb-8">
+            <button onclick="filterServices('All')" id="filter-All" class="filter-btn px-4 py-2 rounded-full text-sm font-medium transition-colors bg-primary text-primary-foreground">All</button>
+            <button onclick="filterServices('General')" id="filter-General" class="filter-btn px-4 py-2 rounded-full text-sm font-medium transition-colors bg-card border hover:border-primary/40">General</button>
+            <button onclick="filterServices('Specialist')" id="filter-Specialist" class="filter-btn px-4 py-2 rounded-full text-sm font-medium transition-colors bg-card border hover:border-primary/40">Specialist</button>
+            <button onclick="filterServices('Dental')" id="filter-Dental" class="filter-btn px-4 py-2 rounded-full text-sm font-medium transition-colors bg-card border hover:border-primary/40">Dental</button>
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-5" id="services-grid">
+
+            <!-- Cardiology -->
+            <article class="service-card" data-category="Specialist">
+              <div class="rounded-3xl border bg-card p-6 soft-shadow hover:border-primary/40 hover:-translate-y-0.5 transition-all">
+                <div class="flex items-start justify-between">
+                  <div class="w-12 h-12 rounded-2xl bg-mint grid place-items-center text-primary">
+                    <i data-lucide="heart" class="w-6 h-6"></i>
+                  </div>
+                  <div class="inline-flex items-center border px-2.5 py-0.5 text-xs font-semibold rounded-full bg-mint text-primary border-0">Specialist</div>
+                </div>
+                <a href="services-detail.html?service=cardiology" class="group block">
+                  <h3 class="mt-5 font-display text-2xl group-hover:text-primary transition-colors flex items-center gap-1">
+                    Cardiology <i data-lucide="chevron-right" class="w-5 h-5 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 text-primary"></i>
+                  </h3>
+                </a>
+                <p class="mt-2 text-sm text-muted-foreground leading-relaxed">Comprehensive heart care, screenings &amp; rehabilitation.</p>
+                <dl class="mt-5 grid grid-cols-2 gap-3 text-sm">
+                  <div><dt class="text-xs uppercase tracking-wider text-muted-foreground">Duration</dt><dd class="font-medium mt-0.5">45–60 min</dd></div>
+                  <div><dt class="text-xs uppercase tracking-wider text-muted-foreground">Range</dt><dd class="font-mono text-primary mt-0.5">$80 – $220</dd></div>
+                </dl>
+                <p class="mt-4 text-xs text-muted-foreground">With: Dr. Amelia Hartono · Dr. Reza Pratama</p>
+                <div class="mt-5 flex gap-2">
+                  <a href="services-detail.html?service=cardiology" class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full text-sm font-medium border border-input bg-background shadow-sm hover:bg-accent hover:text-accent-foreground h-8 px-3 text-xs flex-1">View details</a>
+                  <a href="booking.html?service=cardiology" class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full text-sm font-medium bg-primary text-primary-foreground shadow hover:bg-primary/90 h-8 px-3 text-xs flex-1">Book now <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Neurology -->
+            <article class="service-card" data-category="Specialist">
+              <div class="rounded-3xl border bg-card p-6 soft-shadow hover:border-primary/40 hover:-translate-y-0.5 transition-all">
+                <div class="flex items-start justify-between">
+                  <div class="w-12 h-12 rounded-2xl bg-mint grid place-items-center text-primary">
+                    <i data-lucide="brain" class="w-6 h-6"></i>
+                  </div>
+                  <div class="inline-flex items-center border px-2.5 py-0.5 text-xs font-semibold rounded-full bg-mint text-primary border-0">Specialist</div>
+                </div>
+                <a href="services-detail.html?service=neurology" class="group block">
+                  <h3 class="mt-5 font-display text-2xl group-hover:text-primary transition-colors flex items-center gap-1">
+                    Neurology <i data-lucide="chevron-right" class="w-5 h-5 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 text-primary"></i>
+                  </h3>
+                </a>
+                <p class="mt-2 text-sm text-muted-foreground leading-relaxed">Care for the brain, spine and nervous system.</p>
+                <dl class="mt-5 grid grid-cols-2 gap-3 text-sm">
+                  <div><dt class="text-xs uppercase tracking-wider text-muted-foreground">Duration</dt><dd class="font-medium mt-0.5">45 min</dd></div>
+                  <div><dt class="text-xs uppercase tracking-wider text-muted-foreground">Range</dt><dd class="font-mono text-primary mt-0.5">$90 – $240</dd></div>
+                </dl>
+                <p class="mt-4 text-xs text-muted-foreground">With: Dr. Surya Wibawa</p>
+                <div class="mt-5 flex gap-2">
+                  <a href="services-detail.html?service=neurology" class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full text-sm font-medium border border-input bg-background shadow-sm hover:bg-accent hover:text-accent-foreground h-8 px-3 text-xs flex-1">View details</a>
+                  <a href="booking.html?service=neurology" class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full text-sm font-medium bg-primary text-primary-foreground shadow hover:bg-primary/90 h-8 px-3 text-xs flex-1">Book now <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Orthopedics -->
+            <article class="service-card" data-category="Specialist">
+              <div class="rounded-3xl border bg-card p-6 soft-shadow hover:border-primary/40 hover:-translate-y-0.5 transition-all">
+                <div class="flex items-start justify-between">
+                  <div class="w-12 h-12 rounded-2xl bg-mint grid place-items-center text-primary">
+                    <i data-lucide="bone" class="w-6 h-6"></i>
+                  </div>
+                  <div class="inline-flex items-center border px-2.5 py-0.5 text-xs font-semibold rounded-full bg-mint text-primary border-0">Specialist</div>
+                </div>
+                <a href="services-detail.html?service=orthopedics" class="group block">
+                  <h3 class="mt-5 font-display text-2xl group-hover:text-primary transition-colors flex items-center gap-1">
+                    Orthopedics <i data-lucide="chevron-right" class="w-5 h-5 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 text-primary"></i>
+                  </h3>
+                </a>
+                <p class="mt-2 text-sm text-muted-foreground leading-relaxed">Bones, joints and sports recovery.</p>
+                <dl class="mt-5 grid grid-cols-2 gap-3 text-sm">
+                  <div><dt class="text-xs uppercase tracking-wider text-muted-foreground">Duration</dt><dd class="font-medium mt-0.5">45 min</dd></div>
+                  <div><dt class="text-xs uppercase tracking-wider text-muted-foreground">Range</dt><dd class="font-mono text-primary mt-0.5">$85 – $260</dd></div>
+                </dl>
+                <p class="mt-4 text-xs text-muted-foreground">With: Dr. Marco Tanu</p>
+                <div class="mt-5 flex gap-2">
+                  <a href="services-detail.html?service=orthopedics" class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full text-sm font-medium border border-input bg-background shadow-sm hover:bg-accent hover:text-accent-foreground h-8 px-3 text-xs flex-1">View details</a>
+                  <a href="booking.html?service=orthopedics" class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full text-sm font-medium bg-primary text-primary-foreground shadow hover:bg-primary/90 h-8 px-3 text-xs flex-1">Book now <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Internal Medicine -->
+            <article class="service-card" data-category="General">
+              <div class="rounded-3xl border bg-card p-6 soft-shadow hover:border-primary/40 hover:-translate-y-0.5 transition-all">
+                <div class="flex items-start justify-between">
+                  <div class="w-12 h-12 rounded-2xl bg-mint grid place-items-center text-primary">
+                    <i data-lucide="stethoscope" class="w-6 h-6"></i>
+                  </div>
+                  <div class="inline-flex items-center border px-2.5 py-0.5 text-xs font-semibold rounded-full bg-mint text-primary border-0">General</div>
+                </div>
+                <a href="services-detail.html?service=internal-medicine" class="group block">
+                  <h3 class="mt-5 font-display text-2xl group-hover:text-primary transition-colors flex items-center gap-1">
+                    Internal Medicine <i data-lucide="chevron-right" class="w-5 h-5 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 text-primary"></i>
+                  </h3>
+                </a>
+                <p class="mt-2 text-sm text-muted-foreground leading-relaxed">Whole-body general care for adults.</p>
+                <dl class="mt-5 grid grid-cols-2 gap-3 text-sm">
+                  <div><dt class="text-xs uppercase tracking-wider text-muted-foreground">Duration</dt><dd class="font-medium mt-0.5">30 min</dd></div>
+                  <div><dt class="text-xs uppercase tracking-wider text-muted-foreground">Range</dt><dd class="font-mono text-primary mt-0.5">$50 – $140</dd></div>
+                </dl>
+                <p class="mt-4 text-xs text-muted-foreground">With: Dr. Putri Anjani · Dr. Hadi Mulia</p>
+                <div class="mt-5 flex gap-2">
+                  <a href="services-detail.html?service=internal-medicine" class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full text-sm font-medium border border-input bg-background shadow-sm hover:bg-accent hover:text-accent-foreground h-8 px-3 text-xs flex-1">View details</a>
+                  <a href="booking.html?service=internal-medicine" class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full text-sm font-medium bg-primary text-primary-foreground shadow hover:bg-primary/90 h-8 px-3 text-xs flex-1">Book now <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Dental -->
+            <article class="service-card" data-category="Dental">
+              <div class="rounded-3xl border bg-card p-6 soft-shadow hover:border-primary/40 hover:-translate-y-0.5 transition-all">
+                <div class="flex items-start justify-between">
+                  <div class="w-12 h-12 rounded-2xl bg-mint grid place-items-center text-primary">
+                    <i data-lucide="smile" class="w-6 h-6"></i>
+                  </div>
+                  <div class="inline-flex items-center border px-2.5 py-0.5 text-xs font-semibold rounded-full bg-mint text-primary border-0">Dental</div>
+                </div>
+                <a href="services-detail.html?service=dental" class="group block">
+                  <h3 class="mt-5 font-display text-2xl group-hover:text-primary transition-colors flex items-center gap-1">
+                    Dental &amp; Oral <i data-lucide="chevron-right" class="w-5 h-5 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 text-primary"></i>
+                  </h3>
+                </a>
+                <p class="mt-2 text-sm text-muted-foreground leading-relaxed">Cleaning, cosmetic dentistry &amp; orthodontics.</p>
+                <dl class="mt-5 grid grid-cols-2 gap-3 text-sm">
+                  <div><dt class="text-xs uppercase tracking-wider text-muted-foreground">Duration</dt><dd class="font-medium mt-0.5">30–90 min</dd></div>
+                  <div><dt class="text-xs uppercase tracking-wider text-muted-foreground">Range</dt><dd class="font-mono text-primary mt-0.5">$40 – $1,200</dd></div>
+                </dl>
+                <p class="mt-4 text-xs text-muted-foreground">With: Dr. Salsa Pradipta</p>
+                <div class="mt-5 flex gap-2">
+                  <a href="services-detail.html?service=dental" class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full text-sm font-medium border border-input bg-background shadow-sm hover:bg-accent hover:text-accent-foreground h-8 px-3 text-xs flex-1">View details</a>
+                  <a href="booking.html?service=dental" class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full text-sm font-medium bg-primary text-primary-foreground shadow hover:bg-primary/90 h-8 px-3 text-xs flex-1">Book now <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Pediatrics -->
+            <article class="service-card" data-category="Specialist">
+              <div class="rounded-3xl border bg-card p-6 soft-shadow hover:border-primary/40 hover:-translate-y-0.5 transition-all">
+                <div class="flex items-start justify-between">
+                  <div class="w-12 h-12 rounded-2xl bg-mint grid place-items-center text-primary">
+                    <i data-lucide="baby" class="w-6 h-6"></i>
+                  </div>
+                  <div class="inline-flex items-center border px-2.5 py-0.5 text-xs font-semibold rounded-full bg-mint text-primary border-0">Specialist</div>
+                </div>
+                <a href="services-detail.html?service=pediatrics" class="group block">
+                  <h3 class="mt-5 font-display text-2xl group-hover:text-primary transition-colors flex items-center gap-1">
+                    Pediatrics <i data-lucide="chevron-right" class="w-5 h-5 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 text-primary"></i>
+                  </h3>
+                </a>
+                <p class="mt-2 text-sm text-muted-foreground leading-relaxed">Gentle care for newborns, children &amp; teens.</p>
+                <dl class="mt-5 grid grid-cols-2 gap-3 text-sm">
+                  <div><dt class="text-xs uppercase tracking-wider text-muted-foreground">Duration</dt><dd class="font-medium mt-0.5">30 min</dd></div>
+                  <div><dt class="text-xs uppercase tracking-wider text-muted-foreground">Range</dt><dd class="font-mono text-primary mt-0.5">$45 – $130</dd></div>
+                </dl>
+                <p class="mt-4 text-xs text-muted-foreground">With: Dr. Nadira Larasati</p>
+                <div class="mt-5 flex gap-2">
+                  <a href="services-detail.html?service=pediatrics" class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full text-sm font-medium border border-input bg-background shadow-sm hover:bg-accent hover:text-accent-foreground h-8 px-3 text-xs flex-1">View details</a>
+                  <a href="booking.html?service=pediatrics" class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full text-sm font-medium bg-primary text-primary-foreground shadow hover:bg-primary/90 h-8 px-3 text-xs flex-1">Book now <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Ophthalmology -->
+            <article class="service-card" data-category="Specialist">
+              <div class="rounded-3xl border bg-card p-6 soft-shadow hover:border-primary/40 hover:-translate-y-0.5 transition-all">
+                <div class="flex items-start justify-between">
+                  <div class="w-12 h-12 rounded-2xl bg-mint grid place-items-center text-primary">
+                    <i data-lucide="eye" class="w-6 h-6"></i>
+                  </div>
+                  <div class="inline-flex items-center border px-2.5 py-0.5 text-xs font-semibold rounded-full bg-mint text-primary border-0">Specialist</div>
+                </div>
+                <a href="services-detail.html?service=ophthalmology" class="group block">
+                  <h3 class="mt-5 font-display text-2xl group-hover:text-primary transition-colors flex items-center gap-1">
+                    Ophthalmology <i data-lucide="chevron-right" class="w-5 h-5 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 text-primary"></i>
+                  </h3>
+                </a>
+                <p class="mt-2 text-sm text-muted-foreground leading-relaxed">Vision exams, screenings and surgery referrals.</p>
+                <dl class="mt-5 grid grid-cols-2 gap-3 text-sm">
+                  <div><dt class="text-xs uppercase tracking-wider text-muted-foreground">Duration</dt><dd class="font-medium mt-0.5">30 min</dd></div>
+                  <div><dt class="text-xs uppercase tracking-wider text-muted-foreground">Range</dt><dd class="font-mono text-primary mt-0.5">$60 – $180</dd></div>
+                </dl>
+                <p class="mt-4 text-xs text-muted-foreground">With: Dr. Yusuf Akmal</p>
+                <div class="mt-5 flex gap-2">
+                  <a href="services-detail.html?service=ophthalmology" class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full text-sm font-medium border border-input bg-background shadow-sm hover:bg-accent hover:text-accent-foreground h-8 px-3 text-xs flex-1">View details</a>
+                  <a href="booking.html?service=ophthalmology" class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full text-sm font-medium bg-primary text-primary-foreground shadow hover:bg-primary/90 h-8 px-3 text-xs flex-1">Book now <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Psychology & Mental Health -->
+            <article class="service-card" data-category="Specialist">
+              <div class="rounded-3xl border bg-card p-6 soft-shadow hover:border-primary/40 hover:-translate-y-0.5 transition-all">
+                <div class="flex items-start justify-between">
+                  <div class="w-12 h-12 rounded-2xl bg-mint grid place-items-center text-primary">
+                    <i data-lucide="sparkles" class="w-6 h-6"></i>
+                  </div>
+                  <div class="inline-flex items-center border px-2.5 py-0.5 text-xs font-semibold rounded-full bg-mint text-primary border-0">Specialist</div>
+                </div>
+                <a href="services-detail.html?service=mental-health" class="group block">
+                  <h3 class="mt-5 font-display text-2xl group-hover:text-primary transition-colors flex items-center gap-1">
+                    Psychology &amp; Mental Health <i data-lucide="chevron-right" class="w-5 h-5 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 text-primary"></i>
+                  </h3>
+                </a>
+                <p class="mt-2 text-sm text-muted-foreground leading-relaxed">Therapy, counselling and stress management.</p>
+                <dl class="mt-5 grid grid-cols-2 gap-3 text-sm">
+                  <div><dt class="text-xs uppercase tracking-wider text-muted-foreground">Duration</dt><dd class="font-medium mt-0.5">60 min</dd></div>
+                  <div><dt class="text-xs uppercase tracking-wider text-muted-foreground">Range</dt><dd class="font-mono text-primary mt-0.5">$70 – $180</dd></div>
+                </dl>
+                <p class="mt-4 text-xs text-muted-foreground">With: Dr. Larissa Damayanti</p>
+                <div class="mt-5 flex gap-2">
+                  <a href="services-detail.html?service=mental-health" class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full text-sm font-medium border border-input bg-background shadow-sm hover:bg-accent hover:text-accent-foreground h-8 px-3 text-xs flex-1">View details</a>
+                  <a href="booking.html?service=mental-health" class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full text-sm font-medium bg-primary text-primary-foreground shadow hover:bg-primary/90 h-8 px-3 text-xs flex-1">Book now <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+                </div>
+              </div>
+            </article>
+
+          </div>
+        </div>
+
+        <!-- Sidebar -->
+        <aside class="lg:col-span-3">
+          <div class="rounded-3xl bg-primary text-primary-foreground p-7 sticky top-28 soft-shadow">
+            <div class="inline-flex items-center rounded-full bg-amber text-foreground border-0 px-2.5 py-0.5 text-xs font-semibold">24/7</div>
+            <h3 class="font-display text-2xl mt-4">Emergency line</h3>
+            <p class="text-sm text-primary-foreground/80 mt-2">
+              In a medical emergency, call us anytime. Our team responds within 30 seconds.
+            </p>
+            <a href="tel:+62215000800" class="mt-5 block font-mono text-2xl tracking-tight">+62 21 5000 8800</a>
+            <div class="mt-5 flex items-center gap-2 text-xs text-primary-foreground/80">
+              <i data-lucide="clock" class="w-3.5 h-3.5"></i> Always answered. Always.
+            </div>
+            <a href="tel:+62215000800" class="mt-5 inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full text-sm font-medium bg-white text-primary hover:bg-white/90 h-9 px-4 py-2 w-full">
+              <i data-lucide="phone" class="w-4 h-4"></i> Call now
+            </a>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  {{> footer }}
+
+  <script>
+  function filterServices(cat) {
+    const cards = document.querySelectorAll('.service-card');
+    cards.forEach(card => {
+      if (cat === 'All' || card.dataset.category === cat) {
+        card.style.display = '';
+      } else {
+        card.style.display = 'none';
+      }
+    });
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      const isActive = btn.id === 'filter-' + cat;
+      btn.className = 'filter-btn px-4 py-2 rounded-full text-sm font-medium transition-colors ' +
+        (isActive ? 'bg-primary text-primary-foreground' : 'bg-card border hover:border-primary/40');
+    });
+  }
+  </script>
+
+</body>
+</html>

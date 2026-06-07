@@ -7,8 +7,21 @@ import { Button } from "@/components/ui/button";
 import { doctors } from "@/lib/clinic-data";
 import { PageHero } from "@/components/layout/PageHero";
 
+import { PageSkeleton } from "@/components/layout/PageSkeleton";
+
 export const Route = createFileRoute("/doctors/")({
   component: DoctorsPage,
+  pendingComponent: () => <PageSkeleton type="grid" />,
+  head: () => ({
+    meta: [
+      { title: "Meet Our Specialists & Doctors — ZenithCare Prime Clinic" },
+      {
+        name: "description",
+        content:
+          "Consult our board-certified medical doctors in Jakarta. Booking same-day consultations and walk-ins.",
+      },
+    ],
+  }),
 });
 
 const specialties = ["All", ...Array.from(new Set(doctors.map((d) => d.specialty)))];
