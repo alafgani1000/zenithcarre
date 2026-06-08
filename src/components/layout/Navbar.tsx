@@ -70,6 +70,7 @@ export function Navbar() {
                 <li key={l.to}>
                   <Link
                     to={l.to}
+                    preload="intent"
                     className={cn(
                       "relative px-4 py-2 text-sm font-medium transition-colors rounded-full",
                       active
@@ -99,7 +100,7 @@ export function Navbar() {
               Patient Login
             </Button>
             <Button asChild className="rounded-full">
-              <Link to="/booking">
+              <Link to="/booking" preload="intent">
                 <Calendar className="w-4 h-4" />
                 Book Appointment
               </Link>
@@ -128,6 +129,7 @@ export function Navbar() {
             <li key={l.to}>
               <Link
                 to={l.to}
+                preload="intent"
                 className="block px-4 py-3 rounded-xl text-foreground/80 hover:bg-muted hover:text-primary font-medium"
               >
                 {l.label}
@@ -146,7 +148,7 @@ export function Navbar() {
               Patient Login
             </Button>
             <Button asChild className="rounded-full w-full">
-              <Link to="/booking">Book Appointment</Link>
+              <Link to="/booking" preload="intent">Book Appointment</Link>
             </Button>
           </li>
         </ul>
