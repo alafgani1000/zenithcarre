@@ -80,7 +80,7 @@ ZenithCare Prime is a full-featured clinic website providing patients with servi
 | Data | Static mock data (`src/lib/clinic-data.ts`) |
 | Icons | Lucide React |
 | Fonts | Google Fonts (Playfair Display, DM Sans, JetBrains Mono) |
-| Runtime | Cloudflare Workers (via `@cloudflare/vite-plugin`) |
+| Runtime | Vercel (via TanStack Start / Nitro) |
 
 ---
 
@@ -115,7 +115,6 @@ ZenithCare Prime is a full-featured clinic website providing patients with servi
 ├── .prettierrc / .prettierignore
 ├── components.json             # shadcn/ui configuration
 ├── vite.config.ts              # Vite + TanStack Router plugin
-├── wrangler.jsonc              # Cloudflare Workers config
 └── package.json
 ```
 
