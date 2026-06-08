@@ -81,7 +81,7 @@ function DoctorsPage() {
           <div className="mt-6 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {filtered.map((d) => (
               <article key={d.id} className="group rounded-3xl bg-card border overflow-hidden soft-shadow hover:-translate-y-1 transition-all duration-300">
-                <div className="aspect-[4/3] overflow-hidden bg-mint">
+                <div className="aspect-4/3 overflow-hidden bg-mint">
                   <img src={d.photo} alt={d.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                 </div>
                 <div className="p-6">

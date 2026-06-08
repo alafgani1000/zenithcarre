@@ -6,7 +6,16 @@ This is the HTML template version of the **ZenithCare Prime** theme, offering 10
 
 ---
 
-## Getting Started
+## 🚀 Quick Start (No Node.js Required)
+
+If you are not a developer and just want to edit the HTML files directly, please open the `dist` folder. The `dist` folder contains the fully compiled, ready-to-use HTML, CSS, and JS files. You can just double click `index.html` to open it in your browser!
+
+**Support:**
+For questions or help, contact: **alafganigani@gmail.com**
+
+---
+
+## Developer Guide (With Vite & Node.js)
 
 ### Prerequisites
 

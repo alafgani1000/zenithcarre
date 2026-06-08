@@ -107,7 +107,7 @@ function BlogDetailPage() {
       {/* Featured image */}
       <div className="mx-auto max-w-4xl px-6 -mt-2">
         <div className="rounded-3xl overflow-hidden soft-shadow">
-          <img src={post.image} alt={post.title} className="w-full aspect-[16/9] object-cover" loading="eager" />
+          <img src={post.image} alt={post.title} className="w-full aspect-video object-cover" loading="eager" />
         </div>
       </div>
 
@@ -118,7 +118,7 @@ function BlogDetailPage() {
 
       {/* Related articles */}
       {otherPosts.length > 0 && (
-        <section className="py-16 bg-gradient-to-b from-background to-mint/30">
+        <section className="py-16 bg-linear-to-b from-background to-mint/30">
           <div className="mx-auto max-w-4xl px-6">
             <h2 className="font-display text-3xl mb-8">Related articles</h2>
             <div className="grid sm:grid-cols-2 gap-6">
@@ -129,7 +129,7 @@ function BlogDetailPage() {
                   params={{ slug: p.slug }}
                   className="group rounded-3xl bg-card border overflow-hidden soft-shadow hover:-translate-y-1 transition-all duration-300"
                 >
-                  <div className="aspect-[16/10] overflow-hidden">
+                  <div className="aspect-16/10 overflow-hidden">
                     <img src={p.image} alt={p.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                   </div>
                   <div className="p-6">

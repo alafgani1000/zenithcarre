@@ -37,7 +37,7 @@ export function PageSkeleton({ type = "detail" }: PageSkeletonProps) {
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {Array.from({ length: 6 }).map((_, i) => (
             <div key={i} className="rounded-3xl border bg-card overflow-hidden">
-              <div className="aspect-[4/3] bg-muted" />
+              <div className="aspect-4/3 bg-muted" />
               <div className="p-6 space-y-4">
                 <div className="h-5 bg-muted rounded-full w-1/3" />
                 <div className="h-7 bg-muted rounded-2xl w-3/4" />
@@ -70,7 +70,7 @@ export function PageSkeleton({ type = "detail" }: PageSkeletonProps) {
         <div className="h-4 w-24 bg-muted rounded-full" />
       </div>
       {/* Featured image */}
-      <div className="w-full aspect-[16/9] bg-muted rounded-3xl" />
+      <div className="w-full aspect-video bg-muted rounded-3xl" />
       {/* Content paragraphs */}
       <div className="space-y-4 max-w-3xl">
         <div className="h-4 bg-muted rounded w-full" />

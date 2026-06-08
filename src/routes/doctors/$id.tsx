@@ -37,7 +37,7 @@ function DoctorDetail() {
           {/* Left */}
           <aside className="lg:col-span-4">
             <div className="rounded-3xl overflow-hidden soft-shadow border bg-card sticky top-28">
-              <div className="aspect-[4/5]">
+              <div className="aspect-4/5">
                 <img src={d.photo} alt={d.name} className="w-full h-full object-cover" />
               </div>
               <div className="p-6">

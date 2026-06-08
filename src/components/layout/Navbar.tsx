@@ -1,3 +1,11 @@
+/**
+ * ZenithCare Prime Theme
+ * 
+ * @file Navbar.tsx
+ * @description Main site navigation component featuring a responsive glassmorphic design,
+ *              mobile drawer menu, dark mode toggle, and login modal integration.
+ * @author alafganigani@gmail.com
+ */
 import { useEffect, useState } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { Menu, X, HeartPulse, Calendar, Sun, Moon } from "lucide-react";
@@ -120,8 +128,8 @@ export function Navbar() {
       {/* Mobile drawer */}
       <div
         className={cn(
-          "lg:hidden fixed inset-x-0 top-[72px] mx-3 rounded-2xl glass soft-shadow overflow-hidden transition-all duration-300",
-          open ? "max-h-[500px] opacity-100" : "max-h-0 opacity-0 pointer-events-none"
+          "lg:hidden fixed inset-x-0 top-18 mx-3 rounded-2xl glass soft-shadow overflow-hidden transition-all duration-300",
+          open ? "max-h-125 opacity-100" : "max-h-0 opacity-0 pointer-events-none"
         )}
       >
         <ul className="flex flex-col p-4 gap-1">

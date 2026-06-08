@@ -30,7 +30,7 @@
       id: 'amelia-hartono', name: 'Dr. Amelia Hartono', title: 'MD, FACC', specialty: 'Cardiology',
       subSpecialty: 'Interventional Cardiology', rating: 4.9, reviews: 312,
       days: ['Mon','Wed','Fri'], hours: '09:00 – 15:00', available: true, experience: '15+ years',
-      photo: 'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=800&q=80',
+      photo: 'https://placehold.co/800x800?text=Photo',
       bio: 'Dr. Amelia is a senior interventional cardiologist with a special interest in women\'s heart health and post-operative rehabilitation. Patients describe her as warm, attentive and remarkably thorough.',
       education: ['MD — University of Indonesia, 2008','Cardiology Fellowship — Singapore General Hospital','Interventional Cardiology — Cleveland Clinic'],
     },
@@ -38,7 +38,7 @@
       id: 'surya-wibawa', name: 'Dr. Surya Wibawa', title: 'MD, PhD', specialty: 'Neurology',
       subSpecialty: null, rating: 4.8, reviews: 188,
       days: ['Tue','Thu','Sat'], hours: '10:00 – 17:00', available: true, experience: '12 years',
-      photo: 'https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=800&q=80',
+      photo: 'https://placehold.co/800x800?text=Photo',
       bio: 'Specialist in stroke recovery and movement disorders, Dr. Surya combines deep diagnostic precision with a calm, reassuring manner.',
       education: ['MD — Universitas Gadjah Mada','PhD Neuroscience — Kyoto University'],
     },
@@ -46,7 +46,7 @@
       id: 'salsa-pradipta', name: 'Dr. Salsa Pradipta', title: 'DDS', specialty: 'Dental & Oral',
       subSpecialty: 'Cosmetic Dentistry', rating: 5.0, reviews: 421,
       days: ['Mon','Tue','Thu','Fri'], hours: '08:00 – 16:00', available: true, experience: '10 years',
-      photo: 'https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=800&q=80',
+      photo: 'https://placehold.co/800x800?text=Photo',
       bio: 'Dr. Salsa is known for delivering picture-perfect smiles with virtually painless procedures. Her practice emphasises minimally invasive cosmetic work.',
       education: ['DDS — University of Melbourne','Invisalign Certified Provider'],
     },
@@ -54,7 +54,7 @@
       id: 'putri-anjani', name: 'Dr. Putri Anjani', title: 'MD', specialty: 'Internal Medicine',
       subSpecialty: null, rating: 4.9, reviews: 256,
       days: ['Mon','Wed','Fri','Sat'], hours: '07:30 – 14:00', available: false, experience: '11 years',
-      photo: 'https://images.unsplash.com/photo-1594824476967-48c8b964273f?w=800&q=80',
+      photo: 'https://placehold.co/800x800?text=Photo',
       bio: 'Dr. Putri is a trusted family physician focused on preventive care, chronic disease management and lifestyle medicine.',
       education: ['MD — Universitas Indonesia, 2013'],
     },
@@ -62,7 +62,7 @@
       id: 'nadira-larasati', name: 'Dr. Nadira Larasati', title: 'MD', specialty: 'Pediatrics',
       subSpecialty: null, rating: 4.9, reviews: 367,
       days: ['Tue','Wed','Thu','Sat'], hours: '09:00 – 16:00', available: true, experience: '9 years',
-      photo: 'https://images.unsplash.com/photo-1551601651-2a8555f1a136?w=800&q=80',
+      photo: 'https://placehold.co/800x800?text=Photo',
       bio: 'Beloved by parents across Jakarta, Dr. Nadira pairs gentle bedside manner with evidence-based pediatric care.',
       education: ['MD — Padjadjaran University','Pediatric Residency — RSCM'],
     },
@@ -70,7 +70,7 @@
       id: 'marco-tanu', name: 'Dr. Marco Tanu', title: 'MD, FRCS', specialty: 'Orthopedics',
       subSpecialty: 'Sports Medicine', rating: 4.7, reviews: 142,
       days: ['Mon','Thu','Fri'], hours: '11:00 – 18:00', available: true, experience: '13 years',
-      photo: 'https://images.unsplash.com/photo-1537368910025-700350fe46c7?w=800&q=80',
+      photo: 'https://placehold.co/800x800?text=Photo',
       bio: 'Dr. Marco serves recreational athletes and weekend warriors with a return-to-play philosophy grounded in modern rehab science.',
       education: ['MD — University of New South Wales','FRCS — Royal College of Surgeons'],
     },
@@ -114,11 +114,11 @@
       <!-- Left Sidebar -->
       <aside class="lg:col-span-4">
         <div class="rounded-3xl overflow-hidden soft-shadow border bg-card sticky top-28">
-          <div class="aspect-[4/5]">
+          <div class="aspect-4/5">
             <img src="${d.photo}" alt="${d.name}" class="w-full h-full object-cover" />
           </div>
           <div class="p-6">
-            <div class="inline-flex items-center border px-2.5 py-0.5 text-xs font-semibold rounded-full bg-mint text-primary border-0">${d.specialty}</div>
+            <div class="inline-flex items-center px-2.5 py-0.5 text-xs font-semibold rounded-full bg-mint text-primary">${d.specialty}</div>
             <h1 class="mt-3 font-display text-3xl">${d.name}</h1>
             <p class="text-sm text-muted-foreground">${titleFull}</p>
             <div class="mt-3 flex items-center gap-2 text-sm">

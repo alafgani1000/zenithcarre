@@ -37,7 +37,7 @@ export function LoginModal({ isOpen, onClose }: LoginModalProps) {
 
   return (
     <Dialog open={isOpen} onOpenChange={(val) => !val && onClose()}>
-      <DialogContent className="sm:max-w-[425px] rounded-3xl p-6">
+      <DialogContent className="sm:max-w-106.25 rounded-3xl p-6">
         <DialogHeader>
           <DialogTitle className="font-display text-2xl">Patient Portal</DialogTitle>
           <DialogDescription>

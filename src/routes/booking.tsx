@@ -84,7 +84,7 @@ function BookingPage() {
                     >
                       {i < step ? <Check className="w-4 h-4" /> : i + 1}
                     </div>
-                    <p className={`mt-2 text-xs ${i === step ? "text-primary font-medium" : "text-muted-foreground"} hidden sm:block`}>
+                    <p className={`mt-2 text-xs ${i === step ? "text-primary font-medium" : "text-muted-foreground"} sm:block`}>
                       {label}
                     </p>
                   </div>

@@ -39,7 +39,7 @@ function BlogPage() {
                   params={{ slug: p.slug }}
                   className="group rounded-3xl bg-card border overflow-hidden soft-shadow hover:-translate-y-1 transition-all duration-300"
                 >
-                  <div className="aspect-[16/10] overflow-hidden">
+                  <div className="aspect-16/10 overflow-hidden">
                     <img src={p.image} alt={p.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                   </div>
                   <div className="p-6">

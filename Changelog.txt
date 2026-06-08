@@ -1,0 +1,14 @@
+------------------------------------------------------------------------
+ZenithCare Prime Clinic Theme - Changelog
+------------------------------------------------------------------------
+
+Version 1.0.0 - Initial Release
+------------------------------------------------------------------------
+- Initial release of ZenithCare Prime Theme.
+- Included React version (TanStack Start, Vite, Tailwind CSS v4).
+- Included pure HTML template version (Vite, Handlebars, Tailwind CSS v4).
+- Added global dark mode support.
+- Added 5-step appointment booking wizard.
+- Added floating WhatsApp customer support widget.
+- Added patient login modal workflow.
+- All preview images replaced with placeholders for licensing compliance.

@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 
 export function Footer() {
   return (
-    <footer className="relative mt-32 border-t bg-gradient-to-b from-background to-mint/40">
+    <footer className="relative mt-32 border-t bg-linear-to-b from-background to-mint/40">
       <div className="mx-auto max-w-7xl px-6 py-16">
         <div className="grid lg:grid-cols-12 gap-12">
           <div className="lg:col-span-4">

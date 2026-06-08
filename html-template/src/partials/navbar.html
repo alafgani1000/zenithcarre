@@ -48,7 +48,7 @@
   </div>
 
   <!-- Mobile Drawer -->
-  <div id="mobile-drawer" class="lg:hidden fixed inset-x-0 top-[72px] mx-3 rounded-2xl glass soft-shadow overflow-hidden transition-all duration-300 max-h-0 opacity-0 pointer-events-none">
+  <div id="mobile-drawer" class="lg:hidden fixed inset-x-0 top-18 mx-3 rounded-2xl glass soft-shadow overflow-hidden transition-all duration-300 max-h-0 opacity-0 pointer-events-none">
     <ul class="flex flex-col p-4 gap-1">
       <li><a href="index.html" class="block px-4 py-3 rounded-xl text-foreground/80 hover:bg-muted hover:text-primary font-medium">Home</a></li>
       <li><a href="services.html" class="block px-4 py-3 rounded-xl text-foreground/80 hover:bg-muted hover:text-primary font-medium">Services</a></li>
@@ -152,12 +152,12 @@ document.addEventListener('DOMContentLoaded', () => {
     const isOpen = !drawer.classList.contains('opacity-0');
     if (isOpen) {
       drawer.classList.add('max-h-0', 'opacity-0', 'pointer-events-none');
-      drawer.classList.remove('max-h-[500px]', 'opacity-100');
+      drawer.classList.remove('max-h-125', 'opacity-100');
       menuIcon.classList.remove('hidden');
       closeIcon.classList.add('hidden');
     } else {
       drawer.classList.remove('max-h-0', 'opacity-0', 'pointer-events-none');
-      drawer.classList.add('max-h-[500px]', 'opacity-100');
+      drawer.classList.add('max-h-125', 'opacity-100');
       menuIcon.classList.add('hidden');
       closeIcon.classList.remove('hidden');
     }
@@ -191,7 +191,7 @@ document.addEventListener('DOMContentLoaded', () => {
     loginModalContent.classList.add('translate-y-0', 'scale-100');
     // close mobile drawer if open
     drawer.classList.add('max-h-0', 'opacity-0', 'pointer-events-none');
-    drawer.classList.remove('max-h-[500px]', 'opacity-100');
+    drawer.classList.remove('max-h-125', 'opacity-100');
     menuIcon.classList.remove('hidden');
     closeIcon.classList.add('hidden');
     if (typeof lucide !== 'undefined') lucide.createIcons();

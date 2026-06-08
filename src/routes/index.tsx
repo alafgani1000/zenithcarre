@@ -66,7 +66,7 @@ function Hero() {
       <div className="mesh-hero grain absolute inset-0 -z-10" />
       {/* Decorative blobs */}
       <div className="absolute -top-20 -left-20 w-96 h-96 rounded-full bg-primary/10 blur-3xl -z-10" />
-      <div className="absolute top-40 -right-32 w-[28rem] h-[28rem] rounded-full bg-amber/20 blur-3xl -z-10" />
+      <div className="absolute top-40 -right-32 w-md h-112 rounded-full bg-amber/20 blur-3xl -z-10" />
 
       <div className="mx-auto max-w-7xl px-6 pt-12 lg:pt-20 pb-24 lg:pb-32 grid lg:grid-cols-12 gap-12 items-center">
         <div className="lg:col-span-7">
@@ -107,14 +107,14 @@ function Hero() {
         </div>
 
         <div className="lg:col-span-5 relative">
-          <div className="relative aspect-[4/5] rounded-[2.5rem] overflow-hidden soft-shadow">
+          <div className="relative aspect-4/5 rounded-[2.5rem] overflow-hidden soft-shadow">
             <img
               src={images.hero.main}
               alt="Doctor caring for a patient"
               className="w-full h-full object-cover"
               loading="eager"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-primary/30 via-transparent to-transparent" />
+            <div className="absolute inset-0 bg-linear-to-t from-primary/30 via-transparent to-transparent" />
           </div>
 
           {/* Floating card */}
@@ -218,7 +218,7 @@ function FeaturedDoctors() {
   const filtered = filter === "All" ? doctors : doctors.filter((d) => d.category === filter);
 
   return (
-    <section className="py-24 bg-gradient-to-b from-mint/30 to-background">
+    <section className="py-24 bg-linear-to-b from-mint/30 to-background">
       <div className="mx-auto max-w-7xl px-6">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div className="max-w-xl">
@@ -247,7 +247,7 @@ function FeaturedDoctors() {
         <div className="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {filtered.slice(0, 6).map((d) => (
             <article key={d.id} className="group rounded-3xl bg-card border overflow-hidden soft-shadow hover:-translate-y-1 transition-all duration-300">
-              <div className="aspect-[4/3] overflow-hidden bg-mint">
+              <div className="aspect-4/3 overflow-hidden bg-mint">
                 <img src={d.photo} alt={d.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
               </div>
               <div className="p-6">
@@ -349,7 +349,7 @@ function Testimonials() {
   }, []);
   const t = testimonials[i];
   return (
-    <section className="py-24 bg-gradient-to-b from-background via-mint/40 to-background">
+    <section className="py-24 bg-linear-to-b from-background via-mint/40 to-background">
       <div className="mx-auto max-w-4xl px-6 text-center">
         <Quote className="w-10 h-10 text-primary mx-auto" />
         <blockquote
@@ -396,7 +396,7 @@ function BlogPreview() {
         <div className="grid md:grid-cols-3 gap-6">
           {posts.slice(0, 3).map((p) => (
             <article key={p.slug} className="group rounded-3xl bg-card border overflow-hidden soft-shadow hover:-translate-y-1 transition-all duration-300">
-              <div className="aspect-[16/10] overflow-hidden">
+              <div className="aspect-16/10 overflow-hidden">
                 <img src={p.image} alt={p.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
               </div>
               <div className="p-6">

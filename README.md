@@ -4,6 +4,21 @@ A modern, luxury medical clinic website built with React, TanStack Start, and Ta
 
 ---
 
+## 🚀 Getting Started
+
+Thank you for purchasing ZenithCare Prime! This package includes two versions:
+1. **React Version** (Root folder): Built with TanStack Start, Tailwind v4, and Vite.
+2. **HTML Version** (`html-template` folder): Pure HTML/CSS built with Vite and Handlebars.
+
+If you just want to use the ready-to-use HTML files without Node.js, look for the `html-template/dist` folder (or run `npm run build` inside `html-template` to generate it).
+
+**For full documentation**, please open `documentation/index.html` in your browser.
+
+**Support:**
+For questions, bugs, or installation help, contact: **alafganigani@gmail.com**.
+
+---
+
 ## Overview
 
 ZenithCare Prime is a full-featured clinic website providing patients with service discovery, doctor profiles, online appointment booking, health articles, and contact information. The design language uses deep teal, warm amber, and soft mint tones to create an atmosphere of trust, cleanliness, and comfort.
