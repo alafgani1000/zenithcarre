@@ -85,7 +85,10 @@ export function Footer() {
         </div>
 
         <div className="mt-12 pt-6 border-t flex flex-col sm:flex-row justify-between gap-4 text-xs text-muted-foreground">
-          <p>© {new Date().getFullYear()} ZenithCare Prime Clinic. All rights reserved.</p>
+          <p>
+            © {new Date().getFullYear()} ZenithCare Prime Clinic. All rights reserved.{" "}
+            Powered by <a href="https://tenggoo.my.id" target="_blank" rel="noreferrer" className="hover:text-foreground hover:underline font-medium">tenggoo.my.id</a>
+          </p>
           <div className="flex gap-5">
             <a href="#" className="hover:text-foreground">Privacy</a>
             <a href="#" className="hover:text-foreground">Terms</a>
